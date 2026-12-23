@@ -1,21 +1,1134 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Pratham Shah | Strategy and Systems</title><meta content="Pratham Shah, Founder’s Office at Offee. Strategy, technology and execution." name="description"/><style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pratham Shah — Information Systems, Analytics & Strategy</title>
+  <meta
+    name="description"
+    content="Pratham Shah — B.S. Information Systems (University of Utah). Business & Data Analytics, Strategy Operations, and Enterprise Systems."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f2;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #1e3a5f;
+      --accent-hover: #132843;
+      --accent-soft: #eef3f8;
+      --radius: 8px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
 
-:root{--ink:#101d30;--paper:#edf5ff;--orange:#83d9ef}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif;overflow-x:clip}a{color:inherit}nav{position:fixed;z-index:20;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 5%;mix-blend-mode:difference;color:white}nav a{text-decoration:none;font-size:12px;font-weight:bold;letter-spacing:1px}nav div{display:flex;gap:22px}#progress{position:fixed;top:0;left:0;height:3px;background:var(--orange);z-index:30;width:0}section{position:relative}small,.eyebrow{font:12px monospace;letter-spacing:2px;text-transform:uppercase}h1,h2,h3,p{margin:0}h2{font-size:clamp(48px,9vw,145px);line-height:.91;letter-spacing:-.075em}p{line-height:1.6;font-size:clamp(16px,2vw,22px)}.hero{height:190vh;background:var(--orange);color:var(--ink)}.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}.hero .name{position:absolute;font-size:clamp(70px,17vw,260px);font-weight:900;line-height:.76;letter-spacing:-.09em;text-align:center;width:100%;z-index:2;pointer-events:none}.name span{display:block}.hero img{position:absolute;width:min(34vw,440px);height:60vh;object-fit:cover;object-position:center;border-radius:48% 48% 4px 4px;z-index:1;box-shadow:0 20px 80px #0005}.hero .name span:last-child{color:transparent;-webkit-text-stroke:2px var(--ink)}.hero .meta{position:absolute;bottom:5%;left:5%;right:5%;display:flex;justify-content:space-between;z-index:3;font:12px monospace}.intro{padding:15vh 7%;background:var(--paper);color:var(--ink)}.intro p{max-width:760px;margin-top:35px}.intro h2 em{font-style:normal;color:var(--orange)}.marquee{overflow:hidden;padding:30px 0;border-block:1px solid #ffffff40;white-space:nowrap}.marquee div{font-size:clamp(40px,8vw,110px);font-weight:900;letter-spacing:-.06em;width:max-content;animation:marquee 22s linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}.orbit{height:250vh}.orbit .stage{background:radial-gradient(ellipse at center,#24466b,#101d30 65%)}.orbit canvas{position:absolute;inset:0;width:100%;height:100%}.orbit .center{position:relative;text-align:center;max-width:90%;pointer-events:none}.center h2{font-size:clamp(42px,8vw,110px)}.center p{margin:20px auto;max-width:540px;color:#ccc}.work{height:420vh;background:var(--paper);color:var(--ink)}.work .stage{display:block;padding:12vh 5% 5vh}.track{display:flex;gap:3vw;width:max-content;margin-top:5vh;will-change:transform}.panel{width:72vw;max-width:850px;min-height:48vh;background:var(--ink);color:var(--paper);padding:clamp(24px,5vw,65px);display:flex;flex-direction:column;justify-content:space-between;border-radius:4px}.panel:nth-child(even){background:var(--orange);color:var(--ink)}.panel h3{font-size:clamp(32px,5vw,78px);letter-spacing:-.06em;line-height:.95;margin:25px 0}.panel p{max-width:620px}.section{padding:12vh 7%}.section h2{margin:20px 0 55px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.stats article{border-top:1px solid #777;padding:25px 0}.stats strong{font-size:clamp(40px,7vw,100px);letter-spacing:-.08em;color:var(--orange);display:block}.stats p{font-size:15px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center;padding:8vh 7%}.gallery img{width:100%;height:55vh;object-fit:cover}.gallery img:nth-child(2){margin-top:15vh}.timeline article{display:grid;grid-template-columns:1fr 2fr;gap:20px;padding:32px 0;border-top:1px solid #777}.timeline h3{font-size:clamp(23px,3vw,42px);letter-spacing:-.04em}.timeline p{font-size:17px;color:#ccc}.projects{background:var(--paper);color:var(--ink)}.projects details{border-top:1px solid #999;padding:25px 0}.projects summary{font-size:clamp(20px,3vw,38px);font-weight:bold;cursor:pointer}.projects details p{margin:20px 0;max-width:800px}.skills{display:flex;flex-wrap:wrap;gap:12px}.skills span{border:1px solid #777;border-radius:100px;padding:12px 20px}.contact{background:var(--orange);color:var(--ink);min-height:85vh;display:flex;flex-direction:column;justify-content:center}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:35px}.links a{padding:14px 20px;border:1px solid currentColor;border-radius:100px;text-decoration:none;font-weight:bold;transition:.2s}.links a:hover{background:var(--ink);color:white}.js .reveal{opacity:0;transform:translateY(45px);transition:opacity .8s,transform .8s}.js .reveal.visible{opacity:1;transform:none}@media(max-width:650px){nav div{gap:12px}nav a{font-size:10px}.hero img{width:65vw;height:52vh}.hero .name{font-size:21vw}.hero .meta{font-size:10px}.stats{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.gallery img:nth-child(2){margin:0}.timeline article{grid-template-columns:1fr}.panel{width:86vw}.work .stage{padding-top:15vh}.panel p{font-size:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero,.orbit,.work{height:auto}.stage{position:relative;min-height:85vh;height:auto}.hero .stage,.orbit .stage{height:85vh}.work .stage{padding:80px 5%}.track{display:grid;width:auto;gap:20px}.panel{width:100%;max-width:none}.marquee div{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-html,body{max-width:100%;overflow-x:clip}nav{mix-blend-mode:normal;background:#101d30ed;color:#edf5ff;backdrop-filter:blur(12px);gap:12px}nav div{flex-wrap:wrap;justify-content:flex-end}h2,h3,p{overflow-wrap:break-word}.work{height:400vh}.work .stage{padding: max(75px,10vh) 5% 4vh;display:flex;flex-direction:column;justify-content:center;gap:12px}.work h2{font-size:clamp(36px,6vw,90px);line-height:1}.track{display:grid;position:relative;width:100%;margin-top:12px;flex:1;min-height:0;max-height:58vh;will-change:auto}.panel{grid-area:1/1;width:100%;max-width:none;min-height:0;height:100%;border-radius:18px;padding:clamp(20px,4vw,55px);justify-content:center;overflow:auto;transition:none}.panel h3{font-size:clamp(28px,5vw,70px);margin:16px 0}.panel p{font-size:clamp(15px,1.8vw,22px)}.js .panel{opacity:0;visibility:hidden;transform:translateY(12px) scale(.98);will-change:opacity,transform}.js .panel:first-child{opacity:1;visibility:visible;transform:none}.hero .name{font-size:clamp(44px,15vw,220px);padding:0 4%}.hero .meta{gap:15px}.hero img{max-width:80%;max-height:65%}.js .reveal{transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}@media(max-width:650px){nav{padding:14px 4%}nav div{gap:8px}.hero .name{font-size:19vw}.work .stage{padding:85px 5% 24px}.panel{padding:22px}.panel h3{font-size:clamp(28px,8vw,48px)}.timeline article{gap:10px}}@media(prefers-reduced-motion:reduce){.work{height:auto}.work .stage{display:block;height:auto}.track{display:grid;max-height:none;gap:16px}.js .panel,.js .panel:first-child{grid-area:auto;opacity:1;visibility:visible;transform:none;height:auto;min-height:220px}.hero .name{transform:none}}
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-/* Portrait and gallery: preserve the entire original photograph. */
-.hero .stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;padding:90px 7vw 100px;align-items:center;justify-items:center}
-.hero .name{position:relative;grid-column:1;grid-row:1;width:100%;font-size:clamp(36px,8vw,125px);line-height:.95;text-align:left;letter-spacing:-.07em;padding:0;z-index:2;overflow-wrap:normal}
-.hero .name span{display:block;transform:none!important}
-.hero img{position:relative;grid-column:2;grid-row:1;width:100%;height:auto;max-width:100%;max-height:58svh;object-fit:contain;object-position:center;border-radius:20px;box-shadow:none;transform:none!important}
-.gallery img{height:auto;max-height:65vh;object-fit:contain;object-position:center;border-radius:16px;background:#101d30}
-@media(max-width:700px){.hero .stage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:18px;padding:85px 6vw 85px;align-content:center}.hero .name{grid-column:1;grid-row:1;font-size:clamp(36px,12vw,80px);text-align:center}.hero img{grid-column:1;grid-row:2;max-height:43svh;width:auto;max-width:100%}.hero .meta{bottom:3%}}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+    }
 
-body{font-family:Manrope,system-ui,sans-serif}h1,h2,h3,.stats strong{font-family:'Space Grotesk',Manrope,sans-serif}h2{font-size:clamp(42px,7vw,105px);line-height:1.04;letter-spacing:-.065em}.hero{background:radial-gradient(ellipse at 75% 40%,#315d80,#101d30 68%);color:#edf5ff;height:175vh}.hero .name{font-size:clamp(38px,8.5vw,135px);line-height:.92;letter-spacing:-.075em;will-change:transform}.hero .name span{transform:translateX(var(--shift,0px))!important}.hero .name span:last-child{-webkit-text-stroke:1.5px #83d9ef}.hero img{transform:translateY(var(--lift,0px)) scale(var(--zoom,1))!important;max-height:54svh;box-shadow:0 24px 70px #0005;border-radius:12px;will-change:transform}.hero .stage{gap:5vw}.hero .meta{color:#dbe9f5}.hero .name:after{content:'Strategy. Technology. Execution.';display:block;font:500 clamp(13px,1.5vw,22px) Manrope,sans-serif;letter-spacing:0;margin-top:24px;color:#83d9ef}.education{background:#f5f2ee;color:#192333}.education .eyebrow{color:#a32638}.edu-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}.edu-grid img{width:100%;height:auto;border-radius:16px}.honors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}.honors article{padding:24px;border:1px solid #c9c7c4;border-radius:12px}.honors h3{font-size:25px;margin-bottom:8px}.honors p{font-size:16px}.projects summary{list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:clamp(22px,2.6vw,36px)}.projects summary::-webkit-details-marker{display:none}.projects summary:after{content:'+';color:#315d80}.projects details[open] summary:after{content:'−'}.projects details p{max-width:950px;font-size:17px}.projects details ul{line-height:1.8;max-width:900px}.timeline p{margin-top:12px;max-width:850px}.intro h2 em{color:#315d80}.panel p{line-height:1.55}.panel{overflow:auto}section[id]{scroll-margin-top:85px}@media(max-width:700px){.hero .name{font-size:clamp(36px,12vw,80px)}.hero img{max-height:38svh}.hero .stage{gap:15px}.edu-grid,.honors{grid-template-columns:1fr}.hero .name:after{margin-top:12px}.hero .meta{font-size:10px}}@media(prefers-reduced-motion:reduce){.hero{height:auto}.hero img,.hero .name span{transform:none!important}}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats strong{font-size:clamp(38px,7vw,100px)}.degree{font-weight:700;color:#a32638;margin:12px 0}.edu-grid p{margin-bottom:16px}.credential-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:35px}.credential-grid article{border:1px solid #ffffff35;padding:24px;border-radius:12px}.credential-grid h3{font-size:22px}.credential-grid p{font-size:15px;margin-top:8px}.hero .name span{animation:arrive .95s cubic-bezier(.2,.8,.2,1) both}.hero .name span:nth-child(2){animation-delay:.15s}.hero img{animation:photoarrive 1.2s ease both}@keyframes arrive{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}@keyframes photoarrive{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}section[id]{scroll-margin-top:85px}.hero img{object-fit:contain}.hero .name{font-size:clamp(32px,8vw,125px)}@media(max-width:700px){.hero .name{font-size:clamp(32px,12vw,80px)}.credential-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats strong{font-size:clamp(30px,8vw,60px)}}@media(prefers-reduced-motion:reduce){.hero img,.hero .name span{animation:none}}</style></head><body><div id="progress"></div><nav><a href="#top">PRATHAM SHAH</a><div><a href="#work">WORK</a><a href="#education">EDUCATION</a><a href="#experience">JOURNEY</a><a href="#contact">CONTACT ↗</a></div></nav><main id="top"><section class="hero"><div class="stage"><img alt="Pratham Shah" id="portrait" src="https://pratham-shah499.github.io/assets/img/photo4.jpg"/><h1 class="name"><span>PRATHAM</span><span>SHAH.</span></h1><div class="meta"><span>FOUNDER’S OFFICE / OFFEE</span><span>SCROLL TO EXPLORE ↓</span></div></div></section><section class="intro"><small>01 / The intersection</small><h2 class="reveal">Strategy meets<br/><em>systems.</em></h2><p class="reveal">I turn complex business problems into clear decisions, useful systems and measurable progress. My background in Information Systems at the University of Utah combines analytics, software and business strategy. Today, in the Founder’s Office at Offee, I work with leadership across investor readiness, institutional partnerships, product requirements and operational execution.</p></section><div aria-hidden="true" class="marquee"><div>STRATEGY ✳ TECHNOLOGY ✳ EXECUTION ✳ STRATEGY ✳ TECHNOLOGY ✳ EXECUTION ✳ </div></div><section class="orbit"><div class="stage"><canvas aria-hidden="true"></canvas><div class="center"><small>02 / My operating system</small><h2 id="orbitTitle">Connect<br/>the dots.</h2><p id="orbitText">People, processes and technology, one connected system.</p></div></div></section><section class="work" id="work"><div class="stage"><small>03 / Founder’s Office at Offee</small><h2>Work in motion.</h2><div class="track"><article class="panel"><small>01 / Strategy &amp; partnerships</small><h3>Institutional<br/>scale.</h3><p>Support institutional and government alliances, including rollout planning for the University of Mumbai PLAT program. Coordinate stakeholder communications, college engagement, assessment readiness and operational tracking across participating institutions.</p></article><article class="panel"><small>02 / Execution</small><h3>From plans<br/>to progress.</h3><p>Translate leadership priorities into execution plans, milestones and ownership. Coordinate across teams, maintain operational trackers and consolidate progress reporting to help leadership identify bottlenecks and make decisions.</p></article><article class="panel"><small>03 / Technology</small><h3>Build better<br/>systems.</h3><p>Contribute to internal performance management systems, including OKR and KPI workflows, dashboards, access requirements and quality assurance. Bridge business needs and technical implementation through structured requirements and testing.</p></article><article class="panel"><small>04 / Growth</small><h3>Make ideas<br/>travel.</h3><p>Support investor readiness, proposal development and startup screening. Coordinate pitch evaluation workflows, external communications and AI assisted content initiatives to translate complex ideas into clear narratives.</p></article></div></div></section><section class="section"><small>04 / Selected numbers</small><h2 class="reveal">Scale matters.</h2><div class="stats"><article><strong data-count="4" data-suffix="×">4×</strong><p>Dean’s List distinctions</p></article><article><strong data-count="30000" data-suffix="+">30,000+</strong><p>Student records analyzed at UPSI, as reported in my profile</p></article><article><strong data-count="300" data-suffix="+">300+</strong><p>Students supported through teaching</p></article><article><strong data-count="100" data-suffix="+">100+</strong><p>Esports community members</p></article></div></section><div class="gallery"><img alt="Classroom teaching session" loading="lazy" src="https://pratham-shah499.github.io/assets/img/photo9.jpg"/><img alt="University collaboration" loading="lazy" src="https://pratham-shah499.github.io/assets/img/photo10.jpg"/></div><section class="section education" id="education"><small class="eyebrow">Academic foundation / Salt Lake City, Utah</small><h2 class="reveal">University of Utah.</h2><div class="edu-grid"><div><h3>David Eccles School of Business</h3><p class="degree">Bachelor’s in Information Systems · 2021 to 2025</p><p>My education brought together business analytics, relational databases, enterprise technology and applied systems design. Beyond coursework, I earned four Dean’s List distinctions, supported faculty as a teaching assistant and founded a recognized student organization. These experiences shaped how I approach leadership, analytical thinking and practical problem solving.</p><p><a href="https://eccles.utah.edu/" rel="noopener" target="_blank">Explore the Eccles School ↗</a></p></div><img alt="University classroom" loading="lazy" src="assets/img/photo9.jpg"/></div><div class="honors"><article><h3>4× Dean’s List</h3><p>Four academic honors recognizing scholastic performance during my undergraduate journey.</p></article><article><h3>Adobe Social Impact Challenge</h3><p>Runner up, recognized for an innovative social impact solution.</p></article><article><h3>Teaching Assistant</h3><p>Supported spreadsheet analysis instruction, financial modeling, assignment design and individualized student guidance.</p></article><article><h3>Founder &amp; President</h3><p>Established the university Esports Club and grew its community to 100+ members.</p></article><article><h3>IBM Data Science Fundamentals</h3><p>Completed foundational data science certification.</p></article><article><h3>TensorFlow Developer Pathway</h3><p>Completed coursework in machine learning and neural networks.</p></article></div></section><section class="section timeline" id="experience"><small>05 / Experience</small><h2 class="reveal">The journey.</h2><article><small>October 2026 to present / Mumbai</small><div><h3>Founder’s Office, Offee</h3><p>Work directly with the CEO and CGO on strategic vision, investor presentations and institutional initiatives. Support compliance applications for the National Startup Awards 6.0 and GTU incubation program. Translate executive requirements into data flow diagrams, API workflows and reporting specifications for PLAT and Capability Passport. Collaborate with research, psychology, sales and technology teams to improve assessment development, client onboarding and execution.</p></div></article><article><small>August to December 2025 / Salt Lake City</small><div><h3>Teaching Assistant, David Eccles School of Business</h3><p>Assisted faculty with Spreadsheet Analysis, guiding business students through Excel functions, formulas and financial modeling. Provided individual support to strengthen analytical reasoning and practical problem solving. Collaborated on assignment design and grading to connect classroom concepts with real business applications.</p></div></article><article><small>July to December 2025 / Salt Lake City</small><div><h3>Founder, Esports U of U</h3><p>Established a recognized student organization at the University of Utah. Created its constitution and officer structure, organized tournaments and training sessions, and managed fundraising, finances and university compliance. Built a community around competitive gaming and student engagement.</p></div></article><article><small>May 2023 to May 2024 / Remote</small><div><h3>Virtual Assistant, ACE EdVenture Group</h3><p>Supported a business development executive in fintech with AI and technology initiatives, correspondence and ITC tasks. Compiled structured weekly reports for executive review and provided support with business mathematics and English communication.</p></div></article><article><small>2019 to 2020 / Mumbai</small><div><h3>Operations &amp; Analytics Intern</h3><p>At Shali Bhadra Pharmacy, conducted internal audits, developed inventory tracking tools, analyzed stock discrepancies and prepared management reports to support financial transparency and operational decisions.</p></div></article></section><section class="section projects" id="projects"><small>06 / Selected projects</small><h2 class="reveal">Built to solve.</h2><details><summary>Secure Stadium Ticketing System</summary><p>Developed a full stack ticketing platform for customers, staff and administrators using PHP and MySQL. The application connects ticket purchasing, event management and administrative reporting in a single system.</p><ul><li>Implemented authentication, password hashing and session management.</li><li>Designed role based permissions and CRUD workflows for tickets, events, venues and users.</li><li>Created SQL reporting views for sales and inventory and an administrative dashboard.</li></ul><p><strong>Outcome:</strong> A practical demonstration of secure application architecture and business reporting.</p></details><details><summary>Enterprise Trading &amp; Portfolio Database</summary><p>Designed a 23 table relational database supporting trading transactions, client portfolios, advisor relationships and compliance requirements.</p><ul><li>Applied third normal form and documented entity relationships.</li><li>Built analytical queries using joins and aggregations to answer business questions.</li><li>Designed compliance tracking and indexing strategies.</li></ul><p><strong>Outcome:</strong> A structured foundation for reporting, data integrity and future scalability.</p></details><details><summary>Enterprise Network &amp; Cloud Architecture</summary><p>Designed physical and logical enterprise network architecture with structured IP addressing, VLAN segmentation and Azure hybrid Active Directory integration.</p><ul><li>Documented physical topology, subnetting and routing.</li><li>Designed network segmentation and unified identity workflows.</li><li>Considered security, redundancy and business continuity.</li></ul><p><strong>Outcome:</strong> Comprehensive infrastructure design documentation connecting networking, cloud identity and security.</p></details><details><summary>Teaching Support: Analytics &amp; Systems</summary><p>Supported students across analytics, spreadsheet modeling and information systems coursework. Helped troubleshoot Excel dashboards, PivotTables, lookup functions, SQL queries and database design. Managed Canvas grading workflows and created supplementary examples to clarify complex concepts.</p><p><strong>Outcome:</strong> Improved assignment quality and reduced grading rework by 30%, as reported in my original portfolio.</p></details><details><summary>Barcelona Systems &amp; Planning Project</summary><p>Researched a Barcelona focused planning brief and synthesized findings into a concise visual narrative, demonstrating systems thinking and communication of complex decisions.</p><p><a href="https://www.youtube.com/watch?v=Q165vto5S2Y" rel="noopener" target="_blank">Watch the project presentation ↗</a></p></details><details><summary>Information Systems Industry Pitch</summary><p>Produced an industry pitch explaining how information systems connects technology, business operations and analytical decision making, drawing on coursework, projects and teaching experience.</p><p><a href="https://www.youtube.com/watch?v=lEIFQ3Bfk3w" rel="noopener" target="_blank">Watch the industry pitch ↗</a></p></details></section><section class="section"><small>07 / Toolkit</small><h2 class="reveal">Always learning.</h2><div class="skills"><span>Strategy</span><span>Stakeholder management</span><span>Python</span><span>SQL</span><span>PHP</span><span>JavaScript</span><span>Java</span><span>C++</span><span>MySQL</span><span>Tableau</span><span>Excel</span><span>Git</span><span>RBAC</span><span>Azure</span><span>ETL</span><span>TensorFlow</span><span>Salesforce</span><span>Statistical analysis</span><span>Machine learning</span><span>Agile</span><span>Financial modeling</span><span>Data visualization</span></div><div class="credential-grid"><article><h3>Goldman Sachs</h3><p>Risk Job Simulation</p></article><article><h3>Deloitte Australia</h3><p>Data Analytics Job Simulation</p></article><article><h3>Deloitte Australia</h3><p>Cyber Job Simulation</p></article><article><h3>AI &amp; Generative AI</h3><p>Executive Briefing</p></article><article><h3>TensorFlow Developer</h3><p>Time Series, Sequences and Predictions</p></article><article><h3>IBM</h3><p>Data Science Fundamentals</p></article></div></section><section class="section contact" id="contact"><small>08 / Next chapter</small><h2 class="reveal">Let’s build<br/>something.</h2><div class="links"><a href="tel:+919594488677">Call +91 95944 88677</a><a href="mailto:prathamshah0103@gmail.com">Email me ↗</a><a href="https://www.linkedin.com/in/prathamshah4999">LinkedIn ↗</a><a href="https://github.com/Pratham-shah499">GitHub ↗</a><a href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/edit?usp=sharing">View résumé ↗</a><a href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/export?format=pdf">Download PDF ↓</a></div></section></main><script>
-(()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;document.body.classList.add('js');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);if(e.target.dataset.count&&!reduce){const n=+e.target.dataset.count,t=performance.now();function tick(now){let p=Math.min(1,(now-t)/1200);e.target.textContent=Math.round(n*(1-(1-p)**3))+(e.target.dataset.suffix||'');if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}}}),{threshold:.12});qa('.reveal,[data-count]').forEach(e=>io.observe(e));const hero=q('.hero'),orbit=q('.orbit'),work=q('.work'),track=q('.track'),canvas=q('canvas'),ctx=canvas.getContext('2d');let w,h,dpr;function resize(){dpr=Math.min(devicePixelRatio,2);w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}function progress(e){return Math.max(0,Math.min(1,-e.getBoundingClientRect().top/Math.max(1,e.offsetHeight-innerHeight)))}function draw(){let p=reduce?0:progress(orbit);ctx.clearRect(0,0,w,h);let r=Math.min(w,h)*.38;for(let j=0;j<7;j++){ctx.beginPath();for(let i=0;i<=180;i++){let a=i/180*Math.PI*2,b=a+j*.45+p*7;let x=w/2+Math.cos(b)*r*(.7+j*.055),y=h/2+Math.sin(b)*r*Math.cos(j*.4+p*3);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle=`rgba(131,217,239,${.2+j*.065})`;ctx.stroke()}for(let i=0;i<90;i++){let a=i*2.399+p*5,rr=r*(.55+(i%13)/25);ctx.fillStyle=i%4?'#edf5ff':'#83d9ef';ctx.globalAlpha=.35+(i%5)*.12;ctx.beginPath();ctx.arc(w/2+Math.cos(a)*rr,h/2+Math.sin(a)*rr*Math.cos(p*2+i*.05),i%4?1.5:3,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1}let pending=false, hp=0,wp=0;function render(){pending=false;q('#progress').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%';if(reduce)return;let target=progress(hero), wt=progress(work);hp+=(target-hp)*.16;wp+=(wt-wp)*.16;let p=hp;q('#portrait').style.setProperty('--lift',`${-p*22}px`);q('#portrait').style.setProperty('--zoom',1+p*.06);qa('.name span').forEach((e,i)=>e.style.setProperty('--shift',`${(i?1:-1)*Math.sin(p*Math.PI/2)*Math.min(innerWidth*.025,30)}px`));let cards=qa(".panel"), pos=wp*(cards.length-1);cards.forEach((card,i)=>{let d=Math.abs(pos-i),alpha=Math.max(0,1-d);card.style.opacity=alpha;card.style.visibility=alpha>.005?"visible":"hidden";card.style.transform=`translateY(${(i-pos)*12}px) scale(${1-Math.min(d,1)*.025})`;card.style.zIndex=String(Math.round(alpha*100));});let o=progress(orbit),k=Math.min(2,Math.floor(o*3));q('#orbitTitle').innerHTML=['Connect<br>the dots.','Think in<br>systems.','Execute<br>at scale.'][k];q('#orbitText').textContent=['People, processes and technology, one connected system.','Turn complex problems into clear, actionable workflows.','Bring strategy and execution together.'][k];draw();if(Math.abs(target-hp)>.001||Math.abs(wt-wp)>.001)schedule()}function schedule(){if(!pending){pending=true;requestAnimationFrame(render)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',()=>{resize();schedule()});resize();render()})();
-</script></body></html>
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    h1, h2, h3, h4, p, ul {
+      margin: 0;
+    }
+
+    /* Layout Shell */
+    .shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 72px;
+      align-items: start;
+    }
+
+    /* Left Sticky Executive Rail */
+    .rail {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      padding: 64px 0 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .rail-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Optional Headshot Slot (uncomment HTML when ready with a neutral-bg portrait) */
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border-strong);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #d5e1ee;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #15803d;
+    }
+
+    .identity h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .role-line {
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .location-line {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .thesis {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    /* Action Buttons */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    /* Section Navigation */
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rail-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .rail-nav a span.num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94a3b8;
+      width: 20px;
+    }
+
+    .rail-nav a:hover,
+    .rail-nav a.active {
+      color: var(--ink);
+    }
+
+    .rail-nav a.active span.num {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Direct Links Footer in Rail */
+    .rail-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .rail-links a {
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rail-links a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Right Scrollable Dossier */
+    .content {
+      padding: 64px 0 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 68px;
+    }
+
+    section[id] {
+      scroll-margin-top: 40px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .section-head .sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Overview & Key Metrics */
+    .summary-lead {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .metric-card strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-card span {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* Experience Ledger */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .exp-meta {
+      padding-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .exp-meta .loc {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .exp-body h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .exp-body .org {
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .exp-bullets {
+      margin-top: 10px;
+      padding-left: 16px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-bullets li::marker {
+      color: var(--border-strong);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* Projects Grid */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .project-top h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .project-domain {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .project-outcome {
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border-left: 2px solid var(--accent);
+      padding: 8px 12px;
+      margin: 12px 0 4px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .inline-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Education & Credentials */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .edu-header h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .edu-header .dates {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .edu-degree {
+      margin-top: 4px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .edu-details {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .honors-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .honor-item {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .honor-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .cred-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .cred-row {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .cred-row strong {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cred-row span {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Technical Stack */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stack-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .stack-box h3 {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .stack-box p {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Contact Strip */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .contact-box h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .contact-box p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .contact-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .contact-meta a:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .shell {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 0 20px;
+      }
+
+      .rail {
+        position: static;
+        min-height: auto;
+        padding: 40px 0 24px;
+        border-bottom: 1px solid var(--border);
+        gap: 24px;
+      }
+
+      .rail-nav {
+        display: none;
+      }
+
+      .content {
+        padding: 12px 0 64px;
+        gap: 52px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .honors-strip,
+      .cred-list,
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-top {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .shell {
+        display: block;
+        padding: 0;
+      }
+      .rail {
+        position: static;
+        min-height: auto;
+        padding: 0 0 20px;
+        border-bottom: 1px solid #ccc;
+      }
+      .rail-nav,
+      .cta-row,
+      .status-pill {
+        display: none;
+      }
+      .content {
+        padding: 20px 0;
+        gap: 28px;
+      }
+      .project-card,
+      .edu-card,
+      .metric-card,
+      .stack-box,
+      .contact-box {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Left Sticky Executive Rail -->
+    <aside class="rail">
+      <div class="rail-top">
+        <!-- Optional: Replace with a clean neutral-background headshot when ready
+        <img class="avatar" src="assets/img/headshot.jpg" alt="Pratham Shah" />
+        -->
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to Data, Strategy & EIR Roles
+        </div>
+
+        <div class="identity">
+          <h1>Pratham Shah</h1>
+          <p class="role-line">Business & Data Analytics · Information Systems · Strategy & Operations</p>
+          <p class="location-line">Mumbai, India · U of Utah ’25</p>
+        </div>
+
+        <p class="thesis">
+          Information Systems graduate bridging relational data systems, BI analytics, and executive execution. Currently in the Founder’s Office at Offee building internal KPI workflows, institutional rollouts, and AI tooling.
+        </p>
+
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/export?format=pdf"
+            rel="noopener"
+          >
+            Resume (PDF) ↓
+          </a>
+          <a class="btn btn-secondary" href="mailto:prathamshah0103@gmail.com">
+            Email
+          </a>
+        </div>
+
+        <nav class="rail-nav" aria-label="Primary sections">
+          <a href="#overview" class="active"><span class="num">01</span> Overview</a>
+          <a href="#experience"><span class="num">02</span> Experience</a>
+          <a href="#projects"><span class="num">03</span> Selected Work</a>
+          <a href="#education"><span class="num">04</span> Education & Credentials</a>
+          <a href="#skills"><span class="num">05</span> Technical Stack</a>
+        </nav>
+      </div>
+
+      <div class="rail-links">
+        <a href="https://www.linkedin.com/in/prathamshah4999" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/Pratham-shah499" target="_blank" rel="noopener">GitHub ↗</a>
+        <a
+          href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/edit?usp=sharing"
+          target="_blank"
+          rel="noopener"
+        >
+          View Doc ↗
+        </a>
+        <a href="tel:+919594488677">+91 95944 88677</a>
+      </div>
+    </aside>
+
+    <!-- Right Scrollable Dossier -->
+    <main class="content">
+      <!-- 01 Overview -->
+      <section id="overview">
+        <div class="section-head">
+          <h2>01 / Overview</h2>
+          <span class="sub">Profile & Operating Scope</span>
+        </div>
+        <p class="summary-lead">
+          I work at the intersection of <strong>data engineering, financial/operational modeling, and executive strategy</strong>. Trained in Information Systems at the University of Utah’s David Eccles School of Business, I turn ambiguous business problems into normalized schemas, automated dashboards, and structured execution plans that leadership teams can act on.
+        </p>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <strong>30,000+</strong>
+            <span>Student records audited & analyzed (UPSI)</span>
+          </div>
+          <div class="metric-card">
+            <strong>4×</strong>
+            <span>Dean’s List, David Eccles School of Business</span>
+          </div>
+          <div class="metric-card">
+            <strong>300+</strong>
+            <span>Students supported in Excel & financial modeling</span>
+          </div>
+          <div class="metric-card">
+            <strong>23-Table</strong>
+            <span>3NF trading & portfolio SQL schema engineered</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Experience -->
+      <section id="experience">
+        <div class="section-head">
+          <h2>02 / Experience</h2>
+          <span class="sub">Chronological Ledger</span>
+        </div>
+
+        <div class="exp-list">
+          <article class="exp-item">
+            <div class="exp-meta">
+              Oct 2026 – Present
+              <span class="loc">Mumbai, India</span>
+            </div>
+            <div class="exp-body">
+              <h3>Founder’s Office · <span class="org">Offee (Orage Digital Pvt. Ltd.)</span></h3>
+              <ul class="exp-bullets">
+                <li>Partner directly with executive leadership on investor readiness, institutional alliances, and rollout tracking for the University of Mumbai PLAT assessment program.</li>
+                <li>Translated operational priorities into OKR/KPI dashboards, data flow diagrams, API specifications, and an internal RAG/tool-calling assistant for Offee Pulse.</li>
+                <li>Led documentation and compliance submissions for the National Startup Awards 6.0 and GTU incubation programs while coordinating cross-functional product QA.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Strategy & OKRs</span>
+                <span class="tag">Product Specs</span>
+                <span class="tag">RAG / AI Workflows</span>
+                <span class="tag">Investor Reporting</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-meta">
+              Apr – May 2026
+              <span class="loc">Perak, Malaysia</span>
+            </div>
+            <div class="exp-body">
+              <h3>Data Analyst Intern · <span class="org">Universiti Pendidikan Sultan Idris (UPSI)</span></h3>
+              <ul class="exp-bullets">
+                <li>Conducted exploratory data analysis across 30,000+ student records to identify performance patterns, anomalies, and reporting gaps for institutional leadership.</li>
+                <li>Designed structured AI and LLM training modules to modernize faculty analytics workflows.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Python (Pandas)</span>
+                <span class="tag">EDA</span>
+                <span class="tag">Data Cleaning</span>
+                <span class="tag">Applied AI</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-meta">
+              Aug – Dec 2025
+              <span class="loc">Salt Lake City, UT</span>
+            </div>
+            <div class="exp-body">
+              <h3>Teaching Assistant, Spreadsheet Analysis · <span class="org">University of Utah</span></h3>
+              <ul class="exp-bullets">
+                <li>Mentored 300+ business undergraduates across Excel financial modeling, PivotTables, lookup logic, and quantitative case analysis.</li>
+                <li>Co-designed assignment rubrics and supplementary troubleshooting guides, streamlining Canvas grading cycles and improving submission accuracy.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Financial Modeling</span>
+                <span class="tag">Advanced Excel</span>
+                <span class="tag">Quantitative Analysis</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-meta">
+              May 2023 – May 2024
+              <span class="loc">Remote</span>
+            </div>
+            <div class="exp-body">
+              <h3>Business & Technology Strategy Intern · <span class="org">ACE EdVenture Group</span></h3>
+              <ul class="exp-bullets">
+                <li>Mapped end-to-end fintech operational workflows and built KPI tracking dashboards in Excel and Tableau for business development leadership.</li>
+                <li>Synthesized weekly executive progress briefs covering technology initiatives, process bottlenecks, and market operations.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Tableau</span>
+                <span class="tag">Excel KPIs</span>
+                <span class="tag">Process Mapping</span>
+                <span class="tag">FinTech Ops</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-meta">
+              2019 – 2020
+              <span class="loc">Mumbai, India</span>
+            </div>
+            <div class="exp-body">
+              <h3>Operations & Analytics Intern · <span class="org">Shalibhadra Medical Stores</span></h3>
+              <ul class="exp-bullets">
+                <li>Built inventory reconciliation trackers and conducted periodic stock audits to resolve discrepancies and improve margin visibility for management.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Inventory Auditing</span>
+                <span class="tag">Reporting</span>
+                <span class="tag">Operations</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 Selected Projects -->
+      <section id="projects">
+        <div class="section-head">
+          <h2>03 / Selected Work</h2>
+          <span class="sub">Systems, Data & Architecture</span>
+        </div>
+
+        <div class="project-list">
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Enterprise Trading & Portfolio Relational Database</h3>
+              <span class="project-domain">Data Modeling · SQL</span>
+            </div>
+            <p>
+              Architected a 23-table third-normal-form (3NF) relational schema supporting trade execution records, multi-asset client portfolios, advisor relationships, and regulatory compliance logs.
+            </p>
+            <div class="project-outcome">
+              <strong>Key Deliverable:</strong> Eliminated update anomalies via full ER normalization, built multi-join analytical reporting views, and defined indexing strategies for high-frequency portfolio queries.
+            </div>
+            <div class="tag-row">
+              <span class="tag">SQL</span>
+              <span class="tag">3NF Normalization</span>
+              <span class="tag">ER Modeling</span>
+              <span class="tag">Compliance Indexing</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Full-Stack Stadium Ticketing & Revenue System</h3>
+              <span class="project-domain">Web Application · RBAC</span>
+            </div>
+            <p>
+              Engineered an end-to-end transactional platform uniting customer ticket purchasing, venue inventory management, and executive revenue dashboards across three distinct user permission tiers.
+            </p>
+            <div class="project-outcome">
+              <strong>Key Deliverable:</strong> Implemented salted password hashing, session-secured RBAC (Customer / Staff / Admin), full CRUD operations, and live SQL sales-reconciliation views.
+            </div>
+            <div class="tag-row">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">RBAC</span>
+              <span class="tag">Auth & Security</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Enterprise Network & Hybrid Cloud Architecture</h3>
+              <span class="project-domain">Infrastructure · Azure</span>
+            </div>
+            <p>
+              Designed physical and logical enterprise network topology incorporating structured IPv4 subnetting, departmental VLAN segmentation, redundancy planning, and Azure hybrid Active Directory identity sync.
+            </p>
+            <div class="project-outcome">
+              <strong>Key Deliverable:</strong> Produced complete architectural documentation aligning network isolation, unified cloud identity governance, and business continuity controls.
+            </div>
+            <div class="tag-row">
+              <span class="tag">Azure AD</span>
+              <span class="tag">VLAN Segmentation</span>
+              <span class="tag">Subnetting</span>
+              <span class="tag">Security Design</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Executive Presentations & Systems Briefs</h3>
+              <span class="project-domain">Strategy · Communication</span>
+            </div>
+            <p>
+              Selected recorded briefings translating technical architecture and urban/business systems research into concise executive narratives.
+            </p>
+            <div class="inline-links">
+              <a href="https://www.youtube.com/watch?v=Q165vto5S2Y" target="_blank" rel="noopener">
+                Barcelona Systems & Planning Brief ↗
+              </a>
+              <a href="https://www.youtube.com/watch?v=lEIFQ3Bfk3w" target="_blank" rel="noopener">
+                Information Systems Industry Pitch ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04 Education & Credentials -->
+      <section id="education">
+        <div class="section-head">
+          <h2>04 / Education & Credentials</h2>
+          <span class="sub">Academic Record</span>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-header">
+            <h3>University of Utah — David Eccles School of Business</h3>
+            <span class="dates">Jan 2021 – Dec 2025</span>
+          </div>
+          <p class="edu-degree">Bachelor of Science in Information Systems</p>
+          <p class="edu-details">
+            Core focus across relational database design, business analytics, enterprise networking, financial modeling, and applied systems architecture.
+            <a href="https://eccles.utah.edu/" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 500;">Eccles School ↗</a>
+          </p>
+          <div class="honors-strip">
+            <div class="honor-item"><strong>4× Dean’s List</strong> — Academic honors across four semesters</div>
+            <div class="honor-item"><strong>Adobe Social Impact Challenge</strong> — Runner-Up</div>
+            <div class="honor-item"><strong>Founder & President</strong> — Esports U of U (scaled to 100+ members)</div>
+            <div class="honor-item"><strong>Teaching Assistant</strong> — Spreadsheet Analysis (300+ students)</div>
+          </div>
+        </div>
+
+        <div class="cred-list">
+          <div class="cred-row">
+            <strong>TensorFlow Developer Pathway</strong>
+            <span>AI, NLP, Neural Networks & Time Series</span>
+          </div>
+          <div class="cred-row">
+            <strong>IBM Data Science Fundamentals</strong>
+            <span>Data Analysis & Python Foundations</span>
+          </div>
+          <div class="cred-row">
+            <strong>Power BI Certification</strong>
+            <span>Simplilearn — BI Dashboards & Reporting</span>
+          </div>
+          <div class="cred-row">
+            <strong>Goldman Sachs Risk Job Simulation</strong>
+            <span>Forage Virtual Experience Program</span>
+          </div>
+          <div class="cred-row">
+            <strong>Deloitte Australia — Data Analytics</strong>
+            <span>Forage Virtual Experience Program</span>
+          </div>
+          <div class="cred-row">
+            <strong>Deloitte Australia — Cyber Simulation</strong>
+            <span>Forage Virtual Experience Program</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Technical Stack -->
+      <section id="skills">
+        <div class="section-head">
+          <h2>05 / Technical Stack</h2>
+          <span class="sub">Grouped Capabilities</span>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-box">
+            <h3>Analytics & Business Intelligence</h3>
+            <p>Tableau, Microsoft Power BI, Advanced Excel (Financial Modeling, PivotTables), Statistical Analysis, KPI Dashboarding</p>
+          </div>
+          <div class="stack-box">
+            <h3>Data & Programming</h3>
+            <p>SQL, MySQL (3NF Schema Design), Python (Pandas, ETL Pipelines), PHP, JavaScript, Java, C++, HTML/CSS</p>
+          </div>
+          <div class="stack-box">
+            <h3>Enterprise, Cloud & AI</h3>
+            <p>Salesforce Education Cloud, HubSpot CRM, Microsoft Azure AD, RBAC, Git, TensorFlow, RAG / LLM Workflows</p>
+          </div>
+          <div class="stack-box">
+            <h3>Strategy & Execution</h3>
+            <p>OKR Systems, Stakeholder Management, Product Requirements & Data Flow Specs, Agile Delivery, Investor Readiness</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="contact-box">
+          <div>
+            <h3>Direct Contact</h3>
+            <p>Available for Data Analyst, Business Analyst, Strategy & Operations, and EIR opportunities.</p>
+            <div class="contact-meta">
+              <a href="mailto:prathamshah0103@gmail.com">prathamshah0103@gmail.com</a>
+              <a href="tel:+919594488677">+91 95944 88677</a>
+              <a href="https://www.linkedin.com/in/prathamshah4999" target="_blank" rel="noopener">linkedin.com/in/prathamshah4999</a>
+            </div>
+          </div>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/export?format=pdf"
+              rel="noopener"
+            >
+              Download PDF ↓
+            </a>
+            <a class="btn btn-secondary" href="mailto:prathamshah0103@gmail.com">
+              Email Me ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const links = [...document.querySelectorAll('.rail-nav a')];
+      const sections = links
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      if (!('IntersectionObserver' in window) || !sections.length) return;
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            links.forEach(link => {
+              link.classList.toggle(
+                'active',
+                link.getAttribute('href') === '#' + entry.target.id
+              );
+            });
+          });
+        },
+        { rootMargin: '-18% 0px -68% 0px' }
+      );
+
+      sections.forEach(sec => observer.observe(sec));
+    })();
+  </script>
+</body>
+</html>
