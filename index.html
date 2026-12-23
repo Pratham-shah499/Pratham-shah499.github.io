@@ -2,34 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pratham Shah — Information Systems, Analytics & Strategy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratham Shah | Strategy, Analytics &amp; Systems</title>
   <meta
     name="description"
-    content="Pratham Shah — B.S. Information Systems (University of Utah). Business & Data Analytics, Strategy Operations, and Enterprise Systems."
+    content="Pratham Shah, Information Systems graduate from the University of Utah turning operational data into executive clarity, financial models, and scalable products."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
+    /* ==========================================================================
+       APPLE SILVER, SLATE GREY & INSTITUTIONAL SAPPHIRE DESIGN TOKENS
+       ========================================================================== */
     :root {
-      --bg: #fafaf9;
-      --surface: #ffffff;
-      --surface-subtle: #f4f4f2;
-      --ink: #0f172a;
-      --ink-secondary: #334155;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --accent: #1e3a5f;
-      --accent-hover: #132843;
-      --accent-soft: #eef3f8;
-      --radius: 8px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --white: #ffffff;
+      --silver: #f5f5f7;
+      --silver-deep: #ebebef;
+      --ink-primary: #1d1d1f;
+      --ink-secondary: #424245;
+      --ink-muted: #6e6e73;
+      --blue: #0066cc;
+      --blue-hover: #0055b3;
+      --cobalt: #1e3a8a;
+      --midnight: #0a1628;
+      --hairline: rgba(29, 29, 31, 0.09);
+
+      /* True Apple Liquid Glass Surface Tokens */
+      --glass-light: rgba(255, 255, 255, 0.72);
+      --glass-light-hover: rgba(255, 255, 255, 0.88);
+      --glass-rim: rgba(255, 255, 255, 0.88);
+      --glass-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        0 8px 28px rgba(10, 22, 40, 0.08),
+        0 1px 2px rgba(10, 22, 40, 0.05);
+
+      --glass-dark: rgba(255, 255, 255, 0.07);
+      --glass-dark-hover: rgba(255, 255, 255, 0.11);
+      --glass-dark-rim: rgba(255, 255, 255, 0.16);
+
+      --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      --radius-stage: 28px;
+      --radius-card: 24px;
+      --radius-pill: 999px;
+      --max-w: 1080px;
     }
 
     *, *::before, *::after {
@@ -44,11 +63,16 @@
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
+      background: var(--white);
+      color: var(--ink-primary);
+      font-family: var(--font-apple);
       font-size: 15px;
-      line-height: 1.65;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, p, ul, figure {
+      margin: 0;
     }
 
     a {
@@ -56,433 +80,719 @@
       text-decoration: none;
     }
 
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent);
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
       outline-offset: 2px;
-      border-radius: 4px;
     }
 
-    h1, h2, h3, h4, p, ul {
-      margin: 0;
-    }
-
-    /* Layout Shell */
-    .shell {
-      max-width: 1160px;
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 28px;
-      display: grid;
-      grid-template-columns: 330px minmax(0, 1fr);
-      gap: 72px;
-      align-items: start;
+      padding: 0 24px;
     }
 
-    /* Left Sticky Executive Rail */
-    .rail {
+    section[id],
+    footer[id] {
+      scroll-margin-top: 76px;
+    }
+
+    /* ==========================================================================
+       1. FLOATING LIQUID GLASS PILL NAVBAR (50PX)
+       ========================================================================== */
+    .nav-shell {
       position: sticky;
-      top: 0;
-      min-height: 100vh;
-      padding: 64px 0 48px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 40px;
-    }
-
-    .rail-top {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    /* Optional Headshot Slot (uncomment HTML when ready with a neutral-bg portrait) */
-    .avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      border: 1px solid var(--border-strong);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      padding: 4px 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.02em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #d5e1ee;
-      border-radius: 999px;
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #15803d;
-    }
-
-    .identity h1 {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--ink);
-    }
-
-    .role-line {
-      margin-top: 8px;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      line-height: 1.45;
-    }
-
-    .location-line {
-      margin-top: 6px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .thesis {
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--ink-secondary);
-    }
-
-    /* Action Buttons */
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 4px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--ink);
-      background: var(--surface-subtle);
-    }
-
-    /* Section Navigation */
-    .rail-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .rail-nav a {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 6px 0;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 0.15s ease;
-    }
-
-    .rail-nav a span.num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #94a3b8;
-      width: 20px;
-    }
-
-    .rail-nav a:hover,
-    .rail-nav a.active {
-      color: var(--ink);
-    }
-
-    .rail-nav a.active span.num {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    /* Direct Links Footer in Rail */
-    .rail-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-    }
-
-    .rail-links a {
-      border-bottom: 1px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .rail-links a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Right Scrollable Dossier */
-    .content {
-      padding: 64px 0 96px;
-      display: flex;
-      flex-direction: column;
-      gap: 68px;
-    }
-
-    section[id] {
-      scroll-margin-top: 40px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 14px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-head h2 {
-      font-size: 13px;
-      font-family: var(--font-mono);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-    }
-
-    .section-head .sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Overview & Key Metrics */
-    .summary-lead {
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--ink);
-      margin-bottom: 24px;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .metric-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .metric-card strong {
-      display: block;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-
-    .metric-card span {
-      display: block;
-      margin-top: 6px;
-      font-size: 12px;
-      line-height: 1.4;
-      color: var(--muted);
-    }
-
-    /* Experience Ledger */
-    .exp-list {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .exp-item {
-      display: grid;
-      grid-template-columns: 145px minmax(0, 1fr);
-      gap: 20px;
-    }
-
-    .exp-meta {
-      padding-top: 2px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .exp-meta .loc {
-      display: block;
-      margin-top: 2px;
-      font-size: 11px;
-      color: #94a3b8;
-    }
-
-    .exp-body h3 {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-
-    .exp-body .org {
-      font-weight: 500;
-      color: var(--accent);
-    }
-
-    .exp-bullets {
-      margin-top: 10px;
-      padding-left: 16px;
-      color: var(--ink-secondary);
-      font-size: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .exp-bullets li::marker {
-      color: var(--border-strong);
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      top: 12px;
+      z-index: 80;
+      padding: 0 20px;
       margin-top: 12px;
     }
 
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-secondary);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 4px;
-    }
-
-    /* Projects Grid */
-    .project-list {
+    .nav-pill {
+      max-width: 980px;
+      height: 50px;
+      margin: 0 auto;
+      padding: 0 7px 0 20px;
       display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .project-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
-
-    .project-top {
-      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
       gap: 16px;
-      margin-bottom: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-light);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-rim);
+      box-shadow: var(--glass-shadow);
     }
 
-    .project-top h3 {
-      font-size: 16px;
+    .nav-brand {
+      font-size: 15px;
       font-weight: 600;
-      color: var(--ink);
-    }
-
-    .project-domain {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
       white-space: nowrap;
     }
 
-    .project-card p {
-      font-size: 14px;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
       color: var(--ink-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink-primary);
+      background: rgba(29, 29, 31, 0.05);
+    }
+
+    /* Core Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 102, 204, 0.22);
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 16px rgba(0, 102, 204, 0.28);
+    }
+
+    .btn-glass {
+      background: var(--glass-light);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      color: var(--ink-primary);
+      border-color: var(--glass-rim);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .btn-glass:hover {
+      background: var(--glass-light-hover);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 7px 15px;
+      font-size: 13px;
+    }
+
+    /* ==========================================================================
+       2. APPLE KEYNOTE HERO & SCULPTED VISUAL STAGE
+       ========================================================================== */
+    .hero-section {
+      background: linear-gradient(180deg, var(--silver) 0%, var(--white) 100%);
+      padding: 36px 0 44px;
+    }
+
+    .hero-lockup {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: -0.01em;
       margin-bottom: 10px;
     }
 
-    .project-outcome {
-      font-size: 13.5px;
-      color: var(--ink);
-      background: var(--surface-subtle);
-      border-left: 2px solid var(--accent);
-      padding: 8px 12px;
-      margin: 12px 0 4px;
-      border-radius: 0 4px 4px 0;
+    .hero-title {
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--ink-primary);
     }
 
-    .inline-links {
+    .hero-subtitle {
+      margin: 14px auto 0;
+      max-width: 640px;
+      font-size: clamp(15.5px, 1.8vw, 18px);
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      margin-top: 20px;
       display: flex;
+      align-items: center;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 14px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--accent);
+      gap: 12px;
     }
 
-    .inline-links a:hover {
+    .hero-inline-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-left: 6px;
+    }
+
+    .inline-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--blue);
+      transition: opacity 160ms ease;
+    }
+
+    .inline-link:hover {
       text-decoration: underline;
     }
 
-    /* Education & Credentials */
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      margin-bottom: 20px;
+    /* Apple Hardware Style Visual Stage */
+    .hero-stage {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      border-radius: var(--radius-stage);
+      overflow: hidden;
+      border: 1px solid rgba(29, 29, 31, 0.08);
+      box-shadow:
+        0 20px 50px rgba(10, 22, 40, 0.1),
+        0 2px 8px rgba(10, 22, 40, 0.04);
+      background: var(--midnight);
+      min-height: 340px;
     }
 
-    .edu-header {
+    .stage-portrait {
+      position: relative;
+      background: #dce2ec;
+      min-height: 340px;
+      overflow: hidden;
+    }
+
+    .stage-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .portrait-glass-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      right: 14px;
+      width: fit-content;
+      max-width: calc(100% - 28px);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-light);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-rim);
+      box-shadow: var(--glass-shadow);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* Sculpted Deep Sapphire Glass Impact Panel */
+    .stage-impact {
+      position: relative;
+      padding: 32px 36px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(56, 139, 253, 0.24) 0%, rgba(22, 48, 90, 0) 52%),
+        linear-gradient(135deg, #0b1930 0%, #16305a 100%);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stage-impact::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 35%);
+      pointer-events: none;
+    }
+
+    .proof-list {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      align-items: center;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .proof-row:first-child {
+      padding-top: 4px;
+    }
+
+    .proof-row:last-child {
+      padding-bottom: 4px;
+      border-bottom: none;
+    }
+
+    .proof-metric {
+      font-size: clamp(26px, 2.8vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--white);
+    }
+
+    .proof-desc {
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Quiet Institutional Trust Bar */
+    .trust-bar {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: -0.005em;
+    }
+
+    /* ==========================================================================
+       3. APPLE "GET TO KNOW THE WORK" HORIZONTAL VISUAL SHOWCASE
+       ========================================================================== */
+    .work-section {
+      background: var(--white);
+      padding: 52px 0 60px;
+    }
+
+    .work-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      font-size: clamp(28px, 3.4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink-primary);
+    }
+
+    .section-subtitle {
+      margin-top: 6px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .circle-glass-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: var(--ink-primary);
+      background: var(--glass-light);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(29, 29, 31, 0.12);
+      box-shadow: var(--glass-shadow);
+      transition: transform 160ms ease, background 160ms ease, opacity 160ms ease;
+    }
+
+    .circle-glass-btn:hover {
+      background: var(--white);
+      transform: scale(1.04);
+    }
+
+    .circle-glass-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Horizontal Card Rail */
+    .work-rail-wrap {
+      position: relative;
+    }
+
+    .work-rail {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 6px 24px 18px;
+      margin: 0 -24px;
+      scrollbar-width: none;
+    }
+
+    .work-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .work-card {
+      flex: 0 0 340px;
+      scroll-snap-align: start;
+      border-radius: var(--radius-card);
+      background: var(--silver);
+      border: 1px solid rgba(29, 29, 31, 0.07);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(10, 22, 40, 0.09);
+    }
+
+    .work-visual {
+      width: 100%;
+      height: 196px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #0d1f3c 0%, #193b70 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .work-visual.visual-silver {
+      background: linear-gradient(145deg, #e8edf5 0%, #f5f7fb 100%);
+    }
+
+    .work-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .work-body {
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .work-cat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .work-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    .work-summary {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .read-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      background: var(--glass-light);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 8px rgba(10, 22, 40, 0.06);
+      transition: color 160ms ease, background 160ms ease;
+    }
+
+    .work-card:hover .read-pill {
+      color: var(--blue);
+      background: var(--white);
+    }
+
+    /* ==========================================================================
+       4. SCULPTED DEEP SAPPHIRE CAPABILITIES & BRIEFINGS BAND
+       ========================================================================== */
+    .sapphire-band {
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 0%, rgba(30, 58, 138, 0.42) 0%, rgba(10, 22, 40, 0) 70%),
+        radial-gradient(ellipse 50% 50% at 85% 90%, rgba(0, 102, 204, 0.22) 0%, rgba(10, 22, 40, 0) 70%),
+        var(--midnight);
+      color: var(--white);
+      padding: 60px 0;
+    }
+
+    .sapphire-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .sapphire-heading {
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--white);
+      max-width: 480px;
+    }
+
+    /* Apple Liquid Glass Segmented Control (Dark) */
+    .segmented-control {
+      position: relative;
+      display: inline-flex;
+      margin-top: 22px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .segmented-slider {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      transition: color 180ms ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--white);
+    }
+
+    .seg-btn.active {
+      color: var(--ink-primary);
+    }
+
+    /* Dark Glass Capability Panel */
+    .capability-panel {
+      margin-top: 20px;
+      padding: 24px 26px;
+      border-radius: var(--radius-card);
+      background: var(--glass-dark);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-dark-rim);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: opacity 180ms ease;
+    }
+
+    .capability-panel.is-fading {
+      opacity: 0.35;
+    }
+
+    .cap-summary {
+      font-size: 15px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cap-rows {
+      display: flex;
+      flex-direction: column;
+      margin-top: 6px;
+    }
+
+    .cap-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .cap-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .cap-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4da3ff;
+      flex-shrink: 0;
+    }
+
+    /* Right Column: Recorded Executive Briefings */
+    .briefings-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 8px;
+    }
+
+    .briefings-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #7cb7ff;
+      letter-spacing: -0.01em;
+    }
+
+    .video-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 22px;
+      border-radius: var(--radius-card);
+      background: var(--glass-dark);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-dark-rim);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-dark-hover);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .play-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 102, 204, 0.36);
+      border: 1px solid rgba(124, 183, 255, 0.45);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .video-card:hover .play-circle {
+      background: var(--blue);
+      transform: scale(1.05);
+    }
+
+    .video-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .video-sub {
+      margin-top: 5px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       5. CLEAN EXECUTIVE TRACK RECORD & EDUCATION
+       ========================================================================== */
+    .track-section {
+      background: var(--white);
+      padding: 60px 0;
+    }
+
+    .track-grid {
+      display: grid;
+      grid-template-columns: 62% 38%;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .ledger-list {
+      margin-top: 22px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .ledger-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .ledger-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -490,644 +800,1085 @@
       gap: 8px;
     }
 
-    .edu-header h3 {
-      font-size: 17px;
+    .ledger-role {
+      font-size: 16px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
     }
 
-    .edu-header .dates {
-      font-family: var(--font-mono);
+    .ledger-org {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .ledger-meta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .ledger-outcome {
+      margin-top: 6px;
+      font-size: 14.2px;
+      line-height: 1.52;
+      color: var(--ink-secondary);
+    }
+
+    /* Sticky Apple Cool Silver Education Card */
+    .edu-sticky {
+      position: sticky;
+      top: 78px;
+      background: var(--silver);
+      border-radius: var(--radius-card);
+      padding: 26px;
+      border: 1px solid rgba(29, 29, 31, 0.06);
+    }
+
+    .edu-kicker {
       font-size: 12px;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .edu-school {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink-primary);
+      display: inline-block;
+    }
+
+    .edu-school:hover {
+      color: var(--blue);
     }
 
     .edu-degree {
-      margin-top: 4px;
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--accent);
-    }
-
-    .edu-details {
-      margin-top: 12px;
+      margin-top: 6px;
       font-size: 14px;
+      font-weight: 500;
       color: var(--ink-secondary);
     }
 
-    .honors-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+    .edu-honors {
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      font-weight: 500;
     }
 
-    .honor-item {
+    .edu-divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 18px 0;
+    }
+
+    .cert-title {
       font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .cert-text {
+      font-size: 13.5px;
+      line-height: 1.6;
       color: var(--ink-secondary);
     }
 
-    .honor-item strong {
-      color: var(--ink);
-      font-weight: 600;
+    /* ==========================================================================
+       6. COMPACT LIQUID GLASS CLOSING DOCK
+       ========================================================================== */
+    .dock-wrap {
+      padding: 0 0 56px;
+      background: var(--white);
     }
 
-    .cred-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .cred-row {
+    .closing-dock {
+      border-radius: var(--radius-stage);
+      padding: 34px 36px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0, 102, 204, 0.08) 0%, rgba(245, 245, 247, 0) 55%),
+        linear-gradient(135deg, #f3f6fb 0%, #eef2f8 100%);
+      border: 1px solid rgba(29, 29, 31, 0.08);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 12px 32px rgba(10, 22, 40, 0.05);
       display: flex;
       flex-direction: column;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
     }
 
-    .cred-row strong {
+    .dock-heading {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .dock-sub {
+      margin-top: 6px;
+      font-size: 15px;
+      color: var(--ink-secondary);
+    }
+
+    .dock-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       APPLE LIQUID GLASS SHEET MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 22, 40, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 220ms ease, visibility 220ms ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: var(--radius-stage);
+      padding: 28px 30px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 28px 70px rgba(10, 22, 40, 0.25);
+      transform: translateY(16px) scale(0.97);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .modal-cat {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(29, 29, 31, 0.1);
+      background: rgba(29, 29, 31, 0.05);
+      color: var(--ink-primary);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 160ms ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(29, 29, 31, 0.12);
+    }
+
+    .modal-body {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .brief-block h4 {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .brief-block p {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-primary);
+    }
+
+    .brief-outcome {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(0, 102, 204, 0.07);
+      border: 1px solid rgba(0, 102, 204, 0.14);
+    }
+
+    .brief-outcome h4 {
+      color: var(--blue);
+    }
+
+    /* Floating Liquid Glass Toast */
+    .glass-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 140;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-light);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-rim);
+      box-shadow: 0 12px 32px rgba(10, 22, 40, 0.16);
       font-size: 13.5px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--ink-primary);
+      transition: opacity 200ms ease, transform 200ms ease;
     }
 
-    .cred-row span {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
+    .glass-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
-    /* Technical Stack */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .stack-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-    }
-
-    .stack-box h3 {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .stack-box p {
-      font-size: 14px;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    /* Contact Strip */
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .contact-box h3 {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .contact-box p {
-      font-size: 14px;
-      color: var(--ink-secondary);
-      margin-top: 4px;
-    }
-
-    .contact-meta {
-      margin-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .contact-meta a:hover {
-      color: var(--accent);
-    }
-
-    /* Responsive */
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
     @media (max-width: 920px) {
-      .shell {
+      .hero-stage {
         grid-template-columns: 1fr;
-        gap: 36px;
-        padding: 0 20px;
       }
 
-      .rail {
+      .stage-portrait {
+        min-height: 300px;
+        max-height: 360px;
+      }
+
+      .stage-impact {
+        padding: 26px 24px;
+      }
+
+      .sapphire-grid,
+      .track-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .edu-sticky {
         position: static;
-        min-height: auto;
-        padding: 40px 0 24px;
-        border-bottom: 1px solid var(--border);
-        gap: 24px;
-      }
-
-      .rail-nav {
-        display: none;
-      }
-
-      .content {
-        padding: 12px 0 64px;
-        gap: 52px;
-      }
-
-      .metrics-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 600px) {
-      .exp-item {
-        grid-template-columns: 1fr;
-        gap: 6px;
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
       }
 
-      .honors-strip,
-      .cred-list,
-      .stack-grid {
-        grid-template-columns: 1fr;
+      .nav-pill {
+        padding: 0 6px 0 16px;
       }
 
-      .project-top {
-        flex-direction: column;
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero-section {
+        padding: 24px 0 36px;
+      }
+
+      .hero-inline-links {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .proof-row {
+        grid-template-columns: 1fr;
         gap: 4px;
+        padding: 14px 0;
       }
-    }
 
-    @media print {
-      body {
-        background: #ffffff;
+      .work-section,
+      .sapphire-band,
+      .track-section {
+        padding: 44px 0;
       }
-      .shell {
-        display: block;
-        padding: 0;
+
+      .work-rail {
+        padding: 6px 16px 16px;
+        margin: 0 -16px;
       }
-      .rail {
-        position: static;
-        min-height: auto;
-        padding: 0 0 20px;
-        border-bottom: 1px solid #ccc;
+
+      .work-card {
+        flex: 0 0 296px;
       }
-      .rail-nav,
-      .cta-row,
-      .status-pill {
-        display: none;
+
+      .segmented-control {
+        display: flex;
+        width: 100%;
       }
-      .content {
-        padding: 20px 0;
-        gap: 28px;
+
+      .seg-btn {
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 12px;
       }
-      .project-card,
-      .edu-card,
-      .metric-card,
-      .stack-box,
-      .contact-box {
-        break-inside: avoid;
+
+      .closing-dock {
+        padding: 26px 20px;
+      }
+
+      .modal-sheet {
+        padding: 22px 20px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <!-- Left Sticky Executive Rail -->
-    <aside class="rail">
-      <div class="rail-top">
-        <!-- Optional: Replace with a clean neutral-background headshot when ready
-        <img class="avatar" src="assets/img/headshot.jpg" alt="Pratham Shah" />
-        -->
-        <div class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          Open to Data, Strategy & EIR Roles
-        </div>
+  <!-- 1. FLOATING LIQUID GLASS PILL NAVBAR -->
+  <header class="nav-shell">
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand">Pratham Shah</a>
 
-        <div class="identity">
-          <h1>Pratham Shah</h1>
-          <p class="role-line">Business & Data Analytics · Information Systems · Strategy & Operations</p>
-          <p class="location-line">Mumbai, India · U of Utah ’25</p>
-        </div>
-
-        <p class="thesis">
-          Information Systems graduate bridging relational data systems, BI analytics, and executive execution. Currently in the Founder’s Office at Offee building internal KPI workflows, institutional rollouts, and AI tooling.
-        </p>
-
-        <div class="cta-row">
-          <a
-            class="btn btn-primary"
-            href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/export?format=pdf"
-            rel="noopener"
-          >
-            Resume (PDF) ↓
-          </a>
-          <a class="btn btn-secondary" href="mailto:prathamshah0103@gmail.com">
-            Email
-          </a>
-        </div>
-
-        <nav class="rail-nav" aria-label="Primary sections">
-          <a href="#overview" class="active"><span class="num">01</span> Overview</a>
-          <a href="#experience"><span class="num">02</span> Experience</a>
-          <a href="#projects"><span class="num">03</span> Selected Work</a>
-          <a href="#education"><span class="num">04</span> Education & Credentials</a>
-          <a href="#skills"><span class="num">05</span> Technical Stack</a>
-        </nav>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
       </div>
 
-      <div class="rail-links">
-        <a href="https://www.linkedin.com/in/prathamshah4999" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://github.com/Pratham-shah499" target="_blank" rel="noopener">GitHub ↗</a>
-        <a
-          href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/edit?usp=sharing"
-          target="_blank"
-          rel="noopener"
-        >
-          View Doc ↗
-        </a>
-        <a href="tel:+919594488677">+91 95944 88677</a>
-      </div>
-    </aside>
+      <a
+        class="btn btn-blue nav-cta"
+        href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/export?format=pdf"
+        rel="noopener"
+      >
+        Resume PDF
+      </a>
+    </nav>
+  </header>
 
-    <!-- Right Scrollable Dossier -->
-    <main class="content">
-      <!-- 01 Overview -->
-      <section id="overview">
-        <div class="section-head">
-          <h2>01 / Overview</h2>
-          <span class="sub">Profile & Operating Scope</span>
-        </div>
-        <p class="summary-lead">
-          I work at the intersection of <strong>data engineering, financial/operational modeling, and executive strategy</strong>. Trained in Information Systems at the University of Utah’s David Eccles School of Business, I turn ambiguous business problems into normalized schemas, automated dashboards, and structured execution plans that leadership teams can act on.
-        </p>
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <strong>30,000+</strong>
-            <span>Student records audited & analyzed (UPSI)</span>
-          </div>
-          <div class="metric-card">
-            <strong>4×</strong>
-            <span>Dean’s List, David Eccles School of Business</span>
-          </div>
-          <div class="metric-card">
-            <strong>300+</strong>
-            <span>Students supported in Excel & financial modeling</span>
-          </div>
-          <div class="metric-card">
-            <strong>23-Table</strong>
-            <span>3NF trading & portfolio SQL schema engineered</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 02 Experience -->
-      <section id="experience">
-        <div class="section-head">
-          <h2>02 / Experience</h2>
-          <span class="sub">Chronological Ledger</span>
-        </div>
-
-        <div class="exp-list">
-          <article class="exp-item">
-            <div class="exp-meta">
-              Oct 2026 – Present
-              <span class="loc">Mumbai, India</span>
-            </div>
-            <div class="exp-body">
-              <h3>Founder’s Office · <span class="org">Offee (Orage Digital Pvt. Ltd.)</span></h3>
-              <ul class="exp-bullets">
-                <li>Partner directly with executive leadership on investor readiness, institutional alliances, and rollout tracking for the University of Mumbai PLAT assessment program.</li>
-                <li>Translated operational priorities into OKR/KPI dashboards, data flow diagrams, API specifications, and an internal RAG/tool-calling assistant for Offee Pulse.</li>
-                <li>Led documentation and compliance submissions for the National Startup Awards 6.0 and GTU incubation programs while coordinating cross-functional product QA.</li>
-              </ul>
-              <div class="tag-row">
-                <span class="tag">Strategy & OKRs</span>
-                <span class="tag">Product Specs</span>
-                <span class="tag">RAG / AI Workflows</span>
-                <span class="tag">Investor Reporting</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="exp-item">
-            <div class="exp-meta">
-              Apr – May 2026
-              <span class="loc">Perak, Malaysia</span>
-            </div>
-            <div class="exp-body">
-              <h3>Data Analyst Intern · <span class="org">Universiti Pendidikan Sultan Idris (UPSI)</span></h3>
-              <ul class="exp-bullets">
-                <li>Conducted exploratory data analysis across 30,000+ student records to identify performance patterns, anomalies, and reporting gaps for institutional leadership.</li>
-                <li>Designed structured AI and LLM training modules to modernize faculty analytics workflows.</li>
-              </ul>
-              <div class="tag-row">
-                <span class="tag">Python (Pandas)</span>
-                <span class="tag">EDA</span>
-                <span class="tag">Data Cleaning</span>
-                <span class="tag">Applied AI</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="exp-item">
-            <div class="exp-meta">
-              Aug – Dec 2025
-              <span class="loc">Salt Lake City, UT</span>
-            </div>
-            <div class="exp-body">
-              <h3>Teaching Assistant, Spreadsheet Analysis · <span class="org">University of Utah</span></h3>
-              <ul class="exp-bullets">
-                <li>Mentored 300+ business undergraduates across Excel financial modeling, PivotTables, lookup logic, and quantitative case analysis.</li>
-                <li>Co-designed assignment rubrics and supplementary troubleshooting guides, streamlining Canvas grading cycles and improving submission accuracy.</li>
-              </ul>
-              <div class="tag-row">
-                <span class="tag">Financial Modeling</span>
-                <span class="tag">Advanced Excel</span>
-                <span class="tag">Quantitative Analysis</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="exp-item">
-            <div class="exp-meta">
-              May 2023 – May 2024
-              <span class="loc">Remote</span>
-            </div>
-            <div class="exp-body">
-              <h3>Business & Technology Strategy Intern · <span class="org">ACE EdVenture Group</span></h3>
-              <ul class="exp-bullets">
-                <li>Mapped end-to-end fintech operational workflows and built KPI tracking dashboards in Excel and Tableau for business development leadership.</li>
-                <li>Synthesized weekly executive progress briefs covering technology initiatives, process bottlenecks, and market operations.</li>
-              </ul>
-              <div class="tag-row">
-                <span class="tag">Tableau</span>
-                <span class="tag">Excel KPIs</span>
-                <span class="tag">Process Mapping</span>
-                <span class="tag">FinTech Ops</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="exp-item">
-            <div class="exp-meta">
-              2019 – 2020
-              <span class="loc">Mumbai, India</span>
-            </div>
-            <div class="exp-body">
-              <h3>Operations & Analytics Intern · <span class="org">Shalibhadra Medical Stores</span></h3>
-              <ul class="exp-bullets">
-                <li>Built inventory reconciliation trackers and conducted periodic stock audits to resolve discrepancies and improve margin visibility for management.</li>
-              </ul>
-              <div class="tag-row">
-                <span class="tag">Inventory Auditing</span>
-                <span class="tag">Reporting</span>
-                <span class="tag">Operations</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 03 Selected Projects -->
-      <section id="projects">
-        <div class="section-head">
-          <h2>03 / Selected Work</h2>
-          <span class="sub">Systems, Data & Architecture</span>
-        </div>
-
-        <div class="project-list">
-          <article class="project-card">
-            <div class="project-top">
-              <h3>Enterprise Trading & Portfolio Relational Database</h3>
-              <span class="project-domain">Data Modeling · SQL</span>
-            </div>
-            <p>
-              Architected a 23-table third-normal-form (3NF) relational schema supporting trade execution records, multi-asset client portfolios, advisor relationships, and regulatory compliance logs.
-            </p>
-            <div class="project-outcome">
-              <strong>Key Deliverable:</strong> Eliminated update anomalies via full ER normalization, built multi-join analytical reporting views, and defined indexing strategies for high-frequency portfolio queries.
-            </div>
-            <div class="tag-row">
-              <span class="tag">SQL</span>
-              <span class="tag">3NF Normalization</span>
-              <span class="tag">ER Modeling</span>
-              <span class="tag">Compliance Indexing</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top">
-              <h3>Full-Stack Stadium Ticketing & Revenue System</h3>
-              <span class="project-domain">Web Application · RBAC</span>
-            </div>
-            <p>
-              Engineered an end-to-end transactional platform uniting customer ticket purchasing, venue inventory management, and executive revenue dashboards across three distinct user permission tiers.
-            </p>
-            <div class="project-outcome">
-              <strong>Key Deliverable:</strong> Implemented salted password hashing, session-secured RBAC (Customer / Staff / Admin), full CRUD operations, and live SQL sales-reconciliation views.
-            </div>
-            <div class="tag-row">
-              <span class="tag">PHP</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">RBAC</span>
-              <span class="tag">Auth & Security</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top">
-              <h3>Enterprise Network & Hybrid Cloud Architecture</h3>
-              <span class="project-domain">Infrastructure · Azure</span>
-            </div>
-            <p>
-              Designed physical and logical enterprise network topology incorporating structured IPv4 subnetting, departmental VLAN segmentation, redundancy planning, and Azure hybrid Active Directory identity sync.
-            </p>
-            <div class="project-outcome">
-              <strong>Key Deliverable:</strong> Produced complete architectural documentation aligning network isolation, unified cloud identity governance, and business continuity controls.
-            </div>
-            <div class="tag-row">
-              <span class="tag">Azure AD</span>
-              <span class="tag">VLAN Segmentation</span>
-              <span class="tag">Subnetting</span>
-              <span class="tag">Security Design</span>
-            </div>
-          </article>
-
-          <article class="project-card">
-            <div class="project-top">
-              <h3>Executive Presentations & Systems Briefs</h3>
-              <span class="project-domain">Strategy · Communication</span>
-            </div>
-            <p>
-              Selected recorded briefings translating technical architecture and urban/business systems research into concise executive narratives.
-            </p>
-            <div class="inline-links">
-              <a href="https://www.youtube.com/watch?v=Q165vto5S2Y" target="_blank" rel="noopener">
-                Barcelona Systems & Planning Brief ↗
-              </a>
-              <a href="https://www.youtube.com/watch?v=lEIFQ3Bfk3w" target="_blank" rel="noopener">
-                Information Systems Industry Pitch ↗
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 04 Education & Credentials -->
-      <section id="education">
-        <div class="section-head">
-          <h2>04 / Education & Credentials</h2>
-          <span class="sub">Academic Record</span>
-        </div>
-
-        <div class="edu-card">
-          <div class="edu-header">
-            <h3>University of Utah — David Eccles School of Business</h3>
-            <span class="dates">Jan 2021 – Dec 2025</span>
-          </div>
-          <p class="edu-degree">Bachelor of Science in Information Systems</p>
-          <p class="edu-details">
-            Core focus across relational database design, business analytics, enterprise networking, financial modeling, and applied systems architecture.
-            <a href="https://eccles.utah.edu/" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 500;">Eccles School ↗</a>
+  <main id="top">
+    <!-- 2. APPLE KEYNOTE HERO -->
+    <section class="hero-section" aria-label="Introduction">
+      <div class="container">
+        <div class="hero-lockup">
+          <p class="hero-kicker">Founder’s Office at Offee · University of Utah Information Systems</p>
+          <h1 class="hero-title">Strategy backed by systems.</h1>
+          <p class="hero-subtitle">
+            Turning complex operational data into executive clarity, financial models, and scalable products across India, Malaysia, and the United States.
           </p>
-          <div class="honors-strip">
-            <div class="honor-item"><strong>4× Dean’s List</strong> — Academic honors across four semesters</div>
-            <div class="honor-item"><strong>Adobe Social Impact Challenge</strong> — Runner-Up</div>
-            <div class="honor-item"><strong>Founder & President</strong> — Esports U of U (scaled to 100+ members)</div>
-            <div class="honor-item"><strong>Teaching Assistant</strong> — Spreadsheet Analysis (300+ students)</div>
-          </div>
-        </div>
 
-        <div class="cred-list">
-          <div class="cred-row">
-            <strong>TensorFlow Developer Pathway</strong>
-            <span>AI, NLP, Neural Networks & Time Series</span>
-          </div>
-          <div class="cred-row">
-            <strong>IBM Data Science Fundamentals</strong>
-            <span>Data Analysis & Python Foundations</span>
-          </div>
-          <div class="cred-row">
-            <strong>Power BI Certification</strong>
-            <span>Simplilearn — BI Dashboards & Reporting</span>
-          </div>
-          <div class="cred-row">
-            <strong>Goldman Sachs Risk Job Simulation</strong>
-            <span>Forage Virtual Experience Program</span>
-          </div>
-          <div class="cred-row">
-            <strong>Deloitte Australia — Data Analytics</strong>
-            <span>Forage Virtual Experience Program</span>
-          </div>
-          <div class="cred-row">
-            <strong>Deloitte Australia — Cyber Simulation</strong>
-            <span>Forage Virtual Experience Program</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 05 Technical Stack -->
-      <section id="skills">
-        <div class="section-head">
-          <h2>05 / Technical Stack</h2>
-          <span class="sub">Grouped Capabilities</span>
-        </div>
-
-        <div class="stack-grid">
-          <div class="stack-box">
-            <h3>Analytics & Business Intelligence</h3>
-            <p>Tableau, Microsoft Power BI, Advanced Excel (Financial Modeling, PivotTables), Statistical Analysis, KPI Dashboarding</p>
-          </div>
-          <div class="stack-box">
-            <h3>Data & Programming</h3>
-            <p>SQL, MySQL (3NF Schema Design), Python (Pandas, ETL Pipelines), PHP, JavaScript, Java, C++, HTML/CSS</p>
-          </div>
-          <div class="stack-box">
-            <h3>Enterprise, Cloud & AI</h3>
-            <p>Salesforce Education Cloud, HubSpot CRM, Microsoft Azure AD, RBAC, Git, TensorFlow, RAG / LLM Workflows</p>
-          </div>
-          <div class="stack-box">
-            <h3>Strategy & Execution</h3>
-            <p>OKR Systems, Stakeholder Management, Product Requirements & Data Flow Specs, Agile Delivery, Investor Readiness</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Contact -->
-      <section id="contact">
-        <div class="contact-box">
-          <div>
-            <h3>Direct Contact</h3>
-            <p>Available for Data Analyst, Business Analyst, Strategy & Operations, and EIR opportunities.</p>
-            <div class="contact-meta">
-              <a href="mailto:prathamshah0103@gmail.com">prathamshah0103@gmail.com</a>
-              <a href="tel:+919594488677">+91 95944 88677</a>
-              <a href="https://www.linkedin.com/in/prathamshah4999" target="_blank" rel="noopener">linkedin.com/in/prathamshah4999</a>
-            </div>
-          </div>
-          <div class="cta-row">
+          <div class="hero-actions">
             <a
-              class="btn btn-primary"
+              class="btn btn-blue"
               href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/export?format=pdf"
               rel="noopener"
             >
-              Download PDF ↓
+              Download Resume
             </a>
-            <a class="btn btn-secondary" href="mailto:prathamshah0103@gmail.com">
-              Email Me ↗
+            <a class="btn btn-glass" href="mailto:prathamshah0103@gmail.com">
+              Email Pratham
+            </a>
+            <span class="hero-inline-links">
+              <a
+                class="inline-link"
+                href="https://www.linkedin.com/in/prathamshah4999"
+                target="_blank"
+                rel="noopener"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                class="inline-link"
+                href="https://github.com/Pratham-shah499"
+                target="_blank"
+                rel="noopener"
+              >
+                GitHub ↗
+              </a>
+            </span>
+          </div>
+        </div>
+
+        <!-- Sculpted Apple Hardware Style Visual Stage -->
+        <div class="hero-stage">
+          <figure class="stage-portrait">
+            <img
+              src="https://pratham-shah499.github.io/assets/img/photo4.jpg"
+              alt="Pratham Shah"
+              onerror="this.src='https://placehold.co/520x560/e8edf5/1d1d1f?text=Pratham+Shah'"
+            />
+            <figcaption class="portrait-glass-badge">
+              Pratham Shah · 4× Dean’s List · Mumbai &amp; Salt Lake City
+            </figcaption>
+          </figure>
+
+          <div class="stage-impact" aria-label="Key Proof Points">
+            <div class="proof-list">
+              <div class="proof-row">
+                <div class="proof-metric">30,000+</div>
+                <p class="proof-desc">Institutional student records audited &amp; modeled at UPSI Malaysia</p>
+              </div>
+              <div class="proof-row">
+                <div class="proof-metric">300+</div>
+                <p class="proof-desc">Business undergraduates mentored in financial modeling at University of Utah</p>
+              </div>
+              <div class="proof-row">
+                <div class="proof-metric">23 Tables</div>
+                <p class="proof-desc">Third Normal Form institutional trading &amp; portfolio SQL database engineered</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="trust-bar">
+          University of Utah · Offee · UPSI Malaysia · ACE EdVenture · Goldman Sachs &amp; Deloitte Virtual Simulations
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. APPLE "GET TO KNOW THE WORK" HORIZONTAL VISUAL SHOWCASE -->
+    <section class="work-section" id="work">
+      <div class="container">
+        <div class="work-header">
+          <div>
+            <h2 class="section-heading">Selected work.</h2>
+            <p class="section-subtitle">Click any engagement for the executive brief.</p>
+          </div>
+
+          <div class="carousel-controls" aria-label="Scroll work gallery">
+            <button type="button" class="circle-glass-btn" id="prevWork" aria-label="Previous engagement">←</button>
+            <button type="button" class="circle-glass-btn" id="nextWork" aria-label="Next engagement">→</button>
+          </div>
+        </div>
+
+        <div class="work-rail-wrap">
+          <div class="work-rail" id="workRail">
+            <!-- Card 1: Offee -->
+            <button type="button" class="work-card" data-brief="offee">
+              <div class="work-visual" aria-hidden="true">
+                <svg viewBox="0 0 340 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="g1" cx="50%" cy="50%" r="55%">
+                      <stop offset="0%" stop-color="#388BFD" stop-opacity="0.35" />
+                      <stop offset="100%" stop-color="#0B1930" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="340" height="196" fill="url(#g1)" />
+                  <circle cx="170" cy="98" r="64" stroke="rgba(255,255,255,0.12)" stroke-width="10" />
+                  <circle cx="170" cy="98" r="64" stroke="#4DA3FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="295 402" transform="rotate(-90 170 98)" />
+                  <circle cx="170" cy="98" r="44" stroke="rgba(255,255,255,0.1)" stroke-width="8" />
+                  <circle cx="170" cy="98" r="44" stroke="#93C5FD" stroke-width="8" stroke-linecap="round" stroke-dasharray="215 276" transform="rotate(-90 170 98)" />
+                  <circle cx="170" cy="98" r="24" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+                  <circle cx="170" cy="98" r="6" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <div class="work-body">
+                <div>
+                  <span class="work-cat">Strategy &amp; Operations</span>
+                  <h3 class="work-title">Offee Institutional Scale</h3>
+                  <p class="work-summary">
+                    Leading executive OKR dashboards, University of Mumbai PLAT rollouts, and internal AI workflows from the Founder’s Office.
+                  </p>
+                </div>
+                <span class="read-pill">Read brief ↗</span>
+              </div>
+            </button>
+
+            <!-- Card 2: UPSI -->
+            <button type="button" class="work-card" data-brief="upsi">
+              <div class="work-visual visual-silver" aria-hidden="true">
+                <svg viewBox="0 0 340 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="areaBlue" x1="0" y1="36" x2="0" y2="170" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0066CC" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#0066CC" stop-opacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="28" y1="158" x2="312" y2="158" stroke="rgba(29,29,31,0.1)" stroke-width="1" />
+                  <line x1="28" y1="118" x2="312" y2="118" stroke="rgba(29,29,31,0.06)" stroke-width="1" stroke-dasharray="4 4" />
+                  <line x1="28" y1="78" x2="312" y2="78" stroke="rgba(29,29,31,0.06)" stroke-width="1" stroke-dasharray="4 4" />
+                  <path d="M28 148 C78 142, 102 108, 146 92 C190 76, 224 54, 266 48 C288 45, 300 42, 312 38 L312 158 L28 158 Z" fill="url(#areaBlue)" />
+                  <path d="M28 148 C78 142, 102 108, 146 92 C190 76, 224 54, 266 48 C288 45, 300 42, 312 38" stroke="#0066CC" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="146" cy="92" r="5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.5" />
+                  <circle cx="266" cy="48" r="5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.5" />
+                </svg>
+              </div>
+              <div class="work-body">
+                <div>
+                  <span class="work-cat">Data Analytics</span>
+                  <h3 class="work-title">UPSI Institutional Data Audit</h3>
+                  <p class="work-summary">
+                    Exploratory analysis across 30,000+ student records to surface academic risk patterns and modernize faculty AI training.
+                  </p>
+                </div>
+                <span class="read-pill">Read brief ↗</span>
+              </div>
+            </button>
+
+            <!-- Card 3: Trading & Portfolio DB -->
+            <button type="button" class="work-card" data-brief="trading">
+              <div class="work-visual" aria-hidden="true">
+                <svg viewBox="0 0 340 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="170" y1="98" x2="84" y2="54" stroke="rgba(147,197,253,0.45)" stroke-width="1.5" />
+                  <line x1="170" y1="98" x2="256" y2="54" stroke="rgba(147,197,253,0.45)" stroke-width="1.5" />
+                  <line x1="170" y1="98" x2="84" y2="144" stroke="rgba(147,197,253,0.45)" stroke-width="1.5" />
+                  <line x1="170" y1="98" x2="256" y2="144" stroke="rgba(147,197,253,0.45)" stroke-width="1.5" />
+                  <rect x="136" y="76" width="68" height="44" rx="12" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" />
+                  <circle cx="170" cy="98" r="7" fill="#4DA3FF" />
+                  <rect x="52" y="38" width="64" height="32" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+                  <rect x="224" y="38" width="64" height="32" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+                  <rect x="52" y="128" width="64" height="32" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+                  <rect x="224" y="128" width="64" height="32" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+                </svg>
+              </div>
+              <div class="work-body">
+                <div>
+                  <span class="work-cat">Financial Systems</span>
+                  <h3 class="work-title">Trading &amp; Portfolio Database</h3>
+                  <p class="work-summary">
+                    Engineered a 23 table relational architecture covering multi asset client portfolios, trade execution, and compliance indexing.
+                  </p>
+                </div>
+                <span class="read-pill">Read brief ↗</span>
+              </div>
+            </button>
+
+            <!-- Card 4: Stadium Ticketing -->
+            <button type="button" class="work-card" data-brief="stadium">
+              <div class="work-visual visual-silver" aria-hidden="true">
+                <svg viewBox="0 0 340 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="56" y="112" width="38" height="48" rx="8" fill="#CBD5E1" />
+                  <rect x="108" y="88" width="38" height="72" rx="8" fill="#93C5FD" />
+                  <rect x="160" y="64" width="38" height="96" rx="8" fill="#3B82F6" />
+                  <rect x="212" y="42" width="38" height="118" rx="8" fill="#0066CC" />
+                  <rect x="264" y="76" width="22" height="84" rx="8" fill="#1E3A8A" opacity="0.22" />
+                  <line x1="40" y1="160" x2="300" y2="160" stroke="rgba(29,29,31,0.14)" stroke-width="1.5" />
+                </svg>
+              </div>
+              <div class="work-body">
+                <div>
+                  <span class="work-cat">Product &amp; Systems</span>
+                  <h3 class="work-title">Stadium Ticketing &amp; Revenue</h3>
+                  <p class="work-summary">
+                    Built a transactional ticketing platform uniting tiered role security, venue inventory, and live sales reconciliation.
+                  </p>
+                </div>
+                <span class="read-pill">Read brief ↗</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SCULPTED DEEP SAPPHIRE CAPABILITIES & BRIEFINGS BAND -->
+    <section class="sapphire-band" id="capabilities">
+      <div class="container">
+        <div class="sapphire-grid">
+          <!-- Left: Interactive Segmented Capabilities -->
+          <div>
+            <h2 class="sapphire-heading">Built for the room where decisions happen.</h2>
+
+            <div class="segmented-control" role="tablist" aria-label="Capability Areas" id="capTabs">
+              <div class="segmented-slider" id="capSlider" aria-hidden="true"></div>
+              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-cap="strategy">Strategy &amp; Ops</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cap="analytics">Analytics &amp; BI</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cap="systems">Systems &amp; AI</button>
+            </div>
+
+            <div class="capability-panel" id="capPanel" role="tabpanel">
+              <p class="cap-summary" id="capSummary"></p>
+              <div class="cap-rows" id="capRows"></div>
+            </div>
+          </div>
+
+          <!-- Right: Recorded Executive Briefings -->
+          <div class="briefings-col">
+            <span class="briefings-label">Recorded Executive Briefings</span>
+
+            <a
+              class="video-card"
+              href="https://www.youtube.com/watch?v=Q165vto5S2Y"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="play-circle" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M5 3.2L13 8L5 12.8V3.2Z" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="video-title">Barcelona Systems &amp; Planning Brief</h3>
+                <p class="video-sub">Systems thinking and urban decision narrative · Watch on YouTube ↗</p>
+              </div>
+            </a>
+
+            <a
+              class="video-card"
+              href="https://www.youtube.com/watch?v=lEIFQ3Bfk3w"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="play-circle" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M5 3.2L13 8L5 12.8V3.2Z" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="video-title">Information Systems Industry Pitch</h3>
+                <p class="video-sub">Connecting enterprise technology with business outcomes · Watch on YouTube ↗</p>
+              </div>
             </a>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+
+    <!-- 5. CLEAN EXECUTIVE TRACK RECORD & EDUCATION -->
+    <section class="track-section" id="experience">
+      <div class="container">
+        <div class="track-grid">
+          <!-- Left: Experience Ledger -->
+          <div>
+            <h2 class="section-heading">Track record.</h2>
+            <p class="section-subtitle">Executive operations, institutional analytics, and quantitative instruction.</p>
+
+            <div class="ledger-list">
+              <article class="ledger-row">
+                <div class="ledger-top">
+                  <h3 class="ledger-role">Founder’s Office · <span class="ledger-org">Offee (Orage Digital Pvt. Ltd.)</span></h3>
+                  <span class="ledger-meta">Oct 2026 to Present · Mumbai</span>
+                </div>
+                <p class="ledger-outcome">
+                  Partnering directly with executive leadership on investor readiness, University of Mumbai PLAT rollouts, OKR dashboards, and internal AI workflows.
+                </p>
+              </article>
+
+              <article class="ledger-row">
+                <div class="ledger-top">
+                  <h3 class="ledger-role">Data Analyst Intern · <span class="ledger-org">Universiti Pendidikan Sultan Idris (UPSI)</span></h3>
+                  <span class="ledger-meta">Apr to May 2026 · Malaysia</span>
+                </div>
+                <p class="ledger-outcome">
+                  Audited 30,000+ student records in Python to resolve reporting gaps and built ChatGPT institutional training modules.
+                </p>
+              </article>
+
+              <article class="ledger-row">
+                <div class="ledger-top">
+                  <h3 class="ledger-role">Teaching Assistant · <span class="ledger-org">University of Utah (Eccles School)</span></h3>
+                  <span class="ledger-meta">Aug to Dec 2025 · Salt Lake City</span>
+                </div>
+                <p class="ledger-outcome">
+                  Guided 300+ business students through Excel financial modeling, PivotTables, and quantitative case analysis.
+                </p>
+              </article>
+
+              <article class="ledger-row">
+                <div class="ledger-top">
+                  <h3 class="ledger-role">Business &amp; Technology Strategy Intern · <span class="ledger-org">ACE EdVenture Group</span></h3>
+                  <span class="ledger-meta">May 2023 to May 2024 · Remote</span>
+                </div>
+                <p class="ledger-outcome">
+                  Mapped fintech operational workflows and built executive KPI dashboards in Tableau and Excel.
+                </p>
+              </article>
+
+              <article class="ledger-row">
+                <div class="ledger-top">
+                  <h3 class="ledger-role">Operations &amp; Analytics Intern · <span class="ledger-org">Shalibhadra Medical Stores</span></h3>
+                  <span class="ledger-meta">2019 to 2020 · Mumbai</span>
+                </div>
+                <p class="ledger-outcome">
+                  Conducted stock audits and built inventory reconciliation trackers to improve margin transparency.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Sticky Apple Cool Silver Education Card -->
+          <aside class="edu-sticky" aria-label="Education and Certifications">
+            <span class="edu-kicker">Academic Foundation</span>
+            <a
+              class="edu-school"
+              href="https://eccles.utah.edu/"
+              target="_blank"
+              rel="noopener"
+            >
+              University of Utah · David Eccles School of Business ↗
+            </a>
+            <p class="edu-degree">Bachelor of Science in Information Systems · 2021 to 2025</p>
+            <p class="edu-honors">
+              4× Dean’s List · Adobe Social Impact Challenge Runner Up · Founder &amp; President, Esports U of U (100+ members)
+            </p>
+
+            <div class="edu-divider"></div>
+
+            <h3 class="cert-title">Certifications &amp; Programs</h3>
+            <p class="cert-text">
+              TensorFlow Developer (AI, NLP, Neural Networks) · IBM Data Science Fundamentals · Power BI (Simplilearn) · Goldman Sachs Risk Simulation (Forage) · Deloitte Data Analytics &amp; Cyber Simulations (Forage).
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. COMPACT LIQUID GLASS CLOSING DOCK -->
+  <footer class="dock-wrap" id="contact">
+    <div class="container">
+      <div class="closing-dock">
+        <div>
+          <h2 class="dock-heading">Ready to contribute from day one.</h2>
+          <p class="dock-sub">
+            Open to Business Analyst, Data Analyst, Strategy &amp; Operations, and Founder’s Office roles.
+          </p>
+        </div>
+
+        <div class="dock-actions">
+          <a
+            class="btn btn-blue"
+            href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/export?format=pdf"
+            rel="noopener"
+          >
+            Download Resume PDF
+          </a>
+          <button type="button" class="btn btn-glass" id="copyEmailBtn">Copy Email</button>
+          <a class="btn btn-glass" href="tel:+919594488677">+91 95944 88677</a>
+          <a
+            class="btn btn-glass"
+            href="https://www.linkedin.com/in/prathamshah4999"
+            target="_blank"
+            rel="noopener"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            class="btn btn-glass"
+            href="https://github.com/Pratham-shah499"
+            target="_blank"
+            rel="noopener"
+          >
+            GitHub ↗
+          </a>
+          <a
+            class="btn btn-glass"
+            href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/edit?usp=sharing"
+            target="_blank"
+            rel="noopener"
+          >
+            View Google Doc ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLE LIQUID GLASS SHEET MODAL -->
+  <div class="modal-backdrop" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div>
+          <span class="modal-cat" id="modalCat"></span>
+          <h3 class="modal-title" id="modalTitle"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close brief">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="brief-block">
+          <h4>Context</h4>
+          <p id="modalContext"></p>
+        </div>
+        <div class="brief-block">
+          <h4>Execution</h4>
+          <p id="modalExecution"></p>
+        </div>
+        <div class="brief-block brief-outcome">
+          <h4>Measurable Outcome</h4>
+          <p id="modalOutcome"></p>
+        </div>
+        <div class="brief-block">
+          <h4>Tools &amp; Methods</h4>
+          <p id="modalTools"></p>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- FLOATING LIQUID GLASS TOAST -->
+  <div class="glass-toast" id="glassToast" role="status" aria-live="polite">Email copied</div>
 
   <script>
     (() => {
-      const links = [...document.querySelectorAll('.rail-nav a')];
-      const sections = links
-        .map(a => document.querySelector(a.getAttribute('href')))
-        .filter(Boolean);
-
-      if (!('IntersectionObserver' in window) || !sections.length) return;
-
-      const observer = new IntersectionObserver(
-        entries => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            links.forEach(link => {
-              link.classList.toggle(
-                'active',
-                link.getAttribute('href') === '#' + entry.target.id
-              );
-            });
-          });
+      /* 1. Executive Brief Data (Zero Dashes) */
+      const briefs = {
+        offee: {
+          cat: 'Strategy & Operations · Founder’s Office',
+          title: 'Offee Institutional Scale',
+          context: 'Leadership required unified visibility across institutional rollouts, investor readiness, and internal team performance while scaling the University of Mumbai PLAT assessment program.',
+          execution: 'Translated executive priorities into OKR and KPI reporting dashboards, documented data flow and API specifications, led compliance submissions for National Startup Awards 6.0 and GTU incubation, and developed internal AI knowledge workflows.',
+          outcome: 'Aligned cross functional research, sales, and technology teams around clear milestones, accelerating partner onboarding and executive decision cycles.',
+          tools: 'OKR Architecture · KPI Dashboards · Product & API Specifications · RAG AI Workflows · Investor Readiness'
         },
-        { rootMargin: '-18% 0px -68% 0px' }
-      );
+        upsi: {
+          cat: 'Data Analytics · UPSI Malaysia',
+          title: 'UPSI Institutional Data Audit',
+          context: 'University administrators needed clear analytical visibility into academic performance trends and reporting inconsistencies across 30,000+ historical student records.',
+          execution: 'Conducted structured exploratory data analysis and data cleaning in Python using Pandas, surfacing record anomalies and cohort performance drivers while designing practical LLM training modules for faculty.',
+          outcome: 'Delivered validated institutional datasets that closed reporting gaps and equipped faculty teams with repeatable AI assisted analysis workflows.',
+          tools: 'Python · Pandas · Exploratory Data Analysis · Data Quality Auditing · Applied AI Training'
+        },
+        trading: {
+          cat: 'Financial Systems · SQL Architecture',
+          title: 'Trading & Portfolio Database',
+          context: 'Institutional wealth management requires strict referential integrity across multi asset trade executions, client portfolios, advisor relationships, and audit compliance records.',
+          execution: 'Architected a 23 table Third Normal Form relational schema with documented entity relationships, multi join analytical SQL views, and targeted indexing strategies for portfolio queries.',
+          outcome: 'Eliminated data redundancy and update anomalies while establishing a scalable reporting foundation for portfolio valuation and compliance tracking.',
+          tools: 'SQL · MySQL · Third Normal Form Normalization · Entity Relationship Modeling · Compliance Indexing'
+        },
+        stadium: {
+          cat: 'Product & Systems · Full Stack',
+          title: 'Stadium Ticketing & Revenue',
+          context: 'Venue operators needed a single transactional platform connecting customer ticket purchasing, event inventory management, and executive sales reporting without manual reconciliation.',
+          execution: 'Built a full stack PHP and MySQL application featuring salted password hashing, session secured Role Based Access Control across Customer, Staff, and Admin tiers, and live SQL revenue views.',
+          outcome: 'Unified ticketing operations and administrative financial reporting into one auditable system with strict permission boundaries.',
+          tools: 'PHP · MySQL · Role Based Access Control · SQL Reporting Views · Secure Authentication'
+        }
+      };
 
-      sections.forEach(sec => observer.observe(sec));
+      /* 2. Horizontal Work Rail Prev / Next Controls */
+      const rail = document.getElementById('workRail');
+      const prevBtn = document.getElementById('prevWork');
+      const nextBtn = document.getElementById('nextWork');
+
+      function scrollRail(direction) {
+        if (!rail) return;
+        const step = Math.min(360, rail.clientWidth * 0.85);
+        rail.scrollBy({ left: direction * step, behavior: 'smooth' });
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => scrollRail(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => scrollRail(1));
+
+      /* 3. Apple Liquid Glass Sheet Modal */
+      const modal = document.getElementById('briefModal');
+      const modalClose = document.getElementById('modalClose');
+      const modalCat = document.getElementById('modalCat');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalContext = document.getElementById('modalContext');
+      const modalExecution = document.getElementById('modalExecution');
+      const modalOutcome = document.getElementById('modalOutcome');
+      const modalTools = document.getElementById('modalTools');
+
+      function openBrief(key) {
+        const data = briefs[key];
+        if (!data) return;
+        modalCat.textContent = data.cat;
+        modalTitle.textContent = data.title;
+        modalContext.textContent = data.context;
+        modalExecution.textContent = data.execution;
+        modalOutcome.textContent = data.outcome;
+        modalTools.textContent = data.tools;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeBrief() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.work-card[data-brief]').forEach(card => {
+        card.addEventListener('click', () => openBrief(card.dataset.brief));
+      });
+
+      modalClose.addEventListener('click', closeBrief);
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeBrief();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeBrief();
+      });
+
+      /* 4. Sculpted Sapphire Segmented Capabilities Switcher */
+      const capData = {
+        strategy: {
+          summary: 'Partnering directly with founders and senior leadership to turn institutional goals into structured execution plans, investor narratives, and measurable operating cadence.',
+          items: [
+            'Investor Readiness & Pitch Evaluation',
+            'OKR & KPI Architecture',
+            'Institutional Alliances',
+            'Startup & Compliance Briefs'
+          ]
+        },
+        analytics: {
+          summary: 'Transforming raw operational and financial datasets into clean executive dashboards, predictive models, and quantitative decision support.',
+          items: [
+            'Tableau & Power BI Dashboards',
+            'Advanced Excel Financial Modeling',
+            'Python (Pandas) Exploratory Data Analysis',
+            'Quantitative & Risk Analysis'
+          ]
+        },
+        systems: {
+          summary: 'Designing normalized relational databases, enterprise cloud identity workflows, and practical AI tooling that bridge business requirements with engineering.',
+          items: [
+            'SQL & Third Normal Form Modeling',
+            'Hybrid RAG & LLM Workflows',
+            'Salesforce Education Cloud & HubSpot',
+            'Azure AD & Role Based Access Security'
+          ]
+        }
+      };
+
+      const capTabs = document.getElementById('capTabs');
+      const capSlider = document.getElementById('capSlider');
+      const capBtns = [...capTabs.querySelectorAll('.seg-btn')];
+      const capPanel = document.getElementById('capPanel');
+      const capSummary = document.getElementById('capSummary');
+      const capRows = document.getElementById('capRows');
+
+      function positionCapSlider(activeBtn) {
+        if (!activeBtn || !capSlider) return;
+        const parentRect = capTabs.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        capSlider.style.width = btnRect.width + 'px';
+        capSlider.style.transform = `translateX(${btnRect.left - parentRect.left - 4}px)`;
+      }
+
+      function renderCapability(key, animate = true) {
+        const data = capData[key];
+        if (!data) return;
+
+        const updateContent = () => {
+          capSummary.textContent = data.summary;
+          capRows.innerHTML = data.items
+            .map(item => `<div class="cap-row"><span class="cap-dot" aria-hidden="true"></span><span>${item}</span></div>`)
+            .join('');
+          capPanel.classList.remove('is-fading');
+        };
+
+        if (animate) {
+          capPanel.classList.add('is-fading');
+          setTimeout(updateContent, 110);
+        } else {
+          updateContent();
+        }
+      }
+
+      capBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          capBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          positionCapSlider(btn);
+          renderCapability(btn.dataset.cap, true);
+        });
+      });
+
+      const initialCapBtn = capTabs.querySelector('.seg-btn.active');
+      renderCapability('strategy', false);
+      window.addEventListener('load', () => positionCapSlider(initialCapBtn));
+      window.addEventListener('resize', () => positionCapSlider(capTabs.querySelector('.seg-btn.active')));
+      positionCapSlider(initialCapBtn);
+
+      /* 5. Active Section Highlight in Floating Navbar */
+      const navLinks = [...document.querySelectorAll('.nav-links a')];
+      const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const io = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+              });
+            });
+          },
+          { rootMargin: '-25% 0px -60% 0px' }
+        );
+        sections.forEach(sec => io.observe(sec));
+      }
+
+      /* 6. Copy Email with Floating Liquid Glass Toast (iFrame Safe) */
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const toast = document.getElementById('glassToast');
+      let toastTimer;
+
+      copyBtn.addEventListener('click', () => {
+        const input = document.createElement('textarea');
+        input.value = 'prathamshah0103@gmail.com';
+        input.setAttribute('readonly', '');
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+
+        try {
+          document.execCommand('copy');
+          toast.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+        } catch (err) {
+          toast.textContent = 'prathamshah0103@gmail.com';
+          toast.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.classList.remove('is-visible');
+            toast.textContent = 'Email copied';
+          }, 2600);
+        }
+
+        document.body.removeChild(input);
+      });
     })();
   </script>
 </body>
