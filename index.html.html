@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pratham Shah — Information Systems, Analytics & Strategy</title>
+  <meta
+    name="description"
+    content="Pratham Shah — B.S. Information Systems (University of Utah). Business & Data Analytics, Strategy Operations, and Enterprise Systems."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f2;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #1e3a5f;
+      --accent-hover: #132843;
+      --accent-soft: #eef3f8;
+      --radius: 8px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    h1, h2, h3, h4, p, ul {
+      margin: 0;
+    }
+
+    /* Layout Shell */
+    .shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 72px;
+      align-items: start;
+    }
+
+    /* Left Sticky Executive Rail */
+    .rail {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      padding: 64px 0 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .rail-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Optional Headshot Slot (uncomment HTML when ready with a neutral-bg portrait) */
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border-strong);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #d5e1ee;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #15803d;
+    }
+
+    .identity h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .role-line {
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .location-line {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .thesis {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    /* Action Buttons */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    /* Section Navigation */
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rail-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .rail-nav a span.num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #94a3b8;
+      width: 20px;
+    }
+
+    .rail-nav a:hover,
+    .rail-nav a.active {
+      color: var(--ink);
+    }
+
+    .rail-nav a.active span.num {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Direct Links Footer in Rail */
+    .rail-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .rail-links a {
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rail-links a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Right Scrollable Dossier */
+    .content {
+      padding: 64px 0 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 68px;
+    }
+
+    section[id] {
+      scroll-margin-top: 40px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .section-head .sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Overview & Key Metrics */
+    .summary-lead {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .metric-card strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-card span {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* Experience Ledger */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .exp-meta {
+      padding-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .exp-meta .loc {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .exp-body h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .exp-body .org {
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .exp-bullets {
+      margin-top: 10px;
+      padding-left: 16px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-bullets li::marker {
+      color: var(--border-strong);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* Projects Grid */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .project-top h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .project-domain {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .project-outcome {
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border-left: 2px solid var(--accent);
+      padding: 8px 12px;
+      margin: 12px 0 4px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .inline-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Education & Credentials */
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .edu-header h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .edu-header .dates {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .edu-degree {
+      margin-top: 4px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .edu-details {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .honors-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .honor-item {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .honor-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .cred-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .cred-row {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .cred-row strong {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cred-row span {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Technical Stack */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stack-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .stack-box h3 {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .stack-box p {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Contact Strip */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .contact-box h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .contact-box p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .contact-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .contact-meta a:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .shell {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 0 20px;
+      }
+
+      .rail {
+        position: static;
+        min-height: auto;
+        padding: 40px 0 24px;
+        border-bottom: 1px solid var(--border);
+        gap: 24px;
+      }
+
+      .rail-nav {
+        display: none;
+      }
+
+      .content {
+        padding: 12px 0 64px;
+        gap: 52px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .honors-strip,
+      .cred-list,
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-top {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .shell {
+        display: block;
+        padding: 0;
+      }
+      .rail {
+        position: static;
+        min-height: auto;
+        padding: 0 0 20px;
+        border-bottom: 1px solid #ccc;
+      }
+      .rail-nav,
+      .cta-row,
+      .status-pill {
+        display: none;
+      }
+      .content {
+        padding: 20px 0;
+        gap: 28px;
+      }
+      .project-card,
+      .edu-card,
+      .metric-card,
+      .stack-box,
+      .contact-box {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Left Sticky Executive Rail -->
+    <aside class="rail">
+      <div class="rail-top">
+        <!-- Optional: Replace with a clean neutral-background headshot when ready
+        <img class="avatar" src="assets/img/headshot.jpg" alt="Pratham Shah" />
+        -->
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to Data, Strategy & EIR Roles
+        </div>
+
+        <div class="identity">
+          <h1>Pratham Shah</h1>
+          <p class="role-line">Business & Data Analytics · Information Systems · Strategy & Operations</p>
+          <p class="location-line">Mumbai, India · U of Utah ’25</p>
+        </div>
+
+        <p class="thesis">
+          Information Systems graduate bridging relational data systems, BI analytics, and executive execution. Currently in the Founder’s Office at Offee building internal KPI workflows, institutional rollouts, and AI tooling.
+        </p>
+
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/export?format=pdf"
+            rel="noopener"
+          >
+            Resume (PDF) ↓
+          </a>
+          <a class="btn btn-secondary" href="mailto:prathamshah0103@gmail.com">
+            Email
+          </a>
+        </div>
+
+        <nav class="rail-nav" aria-label="Primary sections">
+          <a href="#overview" class="active"><span class="num">01</span> Overview</a>
+          <a href="#experience"><span class="num">02</span> Experience</a>
+          <a href="#projects"><span class="num">03</span> Selected Work</a>
+          <a href="#education"><span class="num">04</span> Education & Credentials</a>
+          <a href="#skills"><span class="num">05</span> Technical Stack</a>
+        </nav>
+      </div>
+
+      <div class="rail-links">
+        <a href="https://www.linkedin.com/in/prathamshah4999" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/Pratham-shah499" target="_blank" rel="noopener">GitHub ↗</a>
+        <a
+          href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/edit?usp=sharing"
+          target="_blank"
+          rel="noopener"
+        >
+          View Doc ↗
+        </a>
+        <a href="tel:+919594488677">+91 95944 88677</a>
+      </div>
+    </aside>
+
+    <!-- Right Scrollable Dossier -->
+    <main class="content">
+      <!-- 01 Overview -->
+      <section id="overview">
+        <div class="section-head">
+          <h2>01 / Overview</h2>
+          <span class="sub">Profile & Operating Scope</span>
+        </div>
+        <p class="summary-lead">
+          I work at the intersection of <strong>data engineering, financial/operational modeling, and executive strategy</strong>. Trained in Information Systems at the University of Utah’s David Eccles School of Business, I turn ambiguous business problems into normalized schemas, automated dashboards, and structured execution plans that leadership teams can act on.
+        </p>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <strong>30,000+</strong>
+            <span>Student records audited & analyzed (UPSI)</span>
+          </div>
+          <div class="metric-card">
+            <strong>4×</strong>
+            <span>Dean’s List, David Eccles School of Business</span>
+          </div>
+          <div class="metric-card">
+            <strong>300+</strong>
+            <span>Students supported in Excel & financial modeling</span>
+          </div>
+          <div class="metric-card">
+            <strong>23-Table</strong>
+            <span>3NF trading & portfolio SQL schema engineered</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Experience -->
+      <section id="experience">
+        <div class="section-head">
+          <h2>02 / Experience</h2>
+          <span class="sub">Chronological Ledger</span>
+        </div>
+
+        <div class="exp-list">
+          <article class="exp-item">
+            <div class="exp-meta">
+              Oct 2026 – Present
+              <span class="loc">Mumbai, India</span>
+            </div>
+            <div class="exp-body">
+              <h3>Founder’s Office · <span class="org">Offee (Orage Digital Pvt. Ltd.)</span></h3>
+              <ul class="exp-bullets">
+                <li>Partner directly with executive leadership on investor readiness, institutional alliances, and rollout tracking for the University of Mumbai PLAT assessment program.</li>
+                <li>Translated operational priorities into OKR/KPI dashboards, data flow diagrams, API specifications, and an internal RAG/tool-calling assistant for Offee Pulse.</li>
+                <li>Led documentation and compliance submissions for the National Startup Awards 6.0 and GTU incubation programs while coordinating cross-functional product QA.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Strategy & OKRs</span>
+                <span class="tag">Product Specs</span>
+                <span class="tag">RAG / AI Workflows</span>
+                <span class="tag">Investor Reporting</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-meta">
+              Apr – May 2026
+              <span class="loc">Perak, Malaysia</span>
+            </div>
+            <div class="exp-body">
+              <h3>Data Analyst Intern · <span class="org">Universiti Pendidikan Sultan Idris (UPSI)</span></h3>
+              <ul class="exp-bullets">
+                <li>Conducted exploratory data analysis across 30,000+ student records to identify performance patterns, anomalies, and reporting gaps for institutional leadership.</li>
+                <li>Designed structured AI and LLM training modules to modernize faculty analytics workflows.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Python (Pandas)</span>
+                <span class="tag">EDA</span>
+                <span class="tag">Data Cleaning</span>
+                <span class="tag">Applied AI</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-meta">
+              Aug – Dec 2025
+              <span class="loc">Salt Lake City, UT</span>
+            </div>
+            <div class="exp-body">
+              <h3>Teaching Assistant, Spreadsheet Analysis · <span class="org">University of Utah</span></h3>
+              <ul class="exp-bullets">
+                <li>Mentored 300+ business undergraduates across Excel financial modeling, PivotTables, lookup logic, and quantitative case analysis.</li>
+                <li>Co-designed assignment rubrics and supplementary troubleshooting guides, streamlining Canvas grading cycles and improving submission accuracy.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Financial Modeling</span>
+                <span class="tag">Advanced Excel</span>
+                <span class="tag">Quantitative Analysis</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-meta">
+              May 2023 – May 2024
+              <span class="loc">Remote</span>
+            </div>
+            <div class="exp-body">
+              <h3>Business & Technology Strategy Intern · <span class="org">ACE EdVenture Group</span></h3>
+              <ul class="exp-bullets">
+                <li>Mapped end-to-end fintech operational workflows and built KPI tracking dashboards in Excel and Tableau for business development leadership.</li>
+                <li>Synthesized weekly executive progress briefs covering technology initiatives, process bottlenecks, and market operations.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Tableau</span>
+                <span class="tag">Excel KPIs</span>
+                <span class="tag">Process Mapping</span>
+                <span class="tag">FinTech Ops</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-item">
+            <div class="exp-meta">
+              2019 – 2020
+              <span class="loc">Mumbai, India</span>
+            </div>
+            <div class="exp-body">
+              <h3>Operations & Analytics Intern · <span class="org">Shalibhadra Medical Stores</span></h3>
+              <ul class="exp-bullets">
+                <li>Built inventory reconciliation trackers and conducted periodic stock audits to resolve discrepancies and improve margin visibility for management.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Inventory Auditing</span>
+                <span class="tag">Reporting</span>
+                <span class="tag">Operations</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 Selected Projects -->
+      <section id="projects">
+        <div class="section-head">
+          <h2>03 / Selected Work</h2>
+          <span class="sub">Systems, Data & Architecture</span>
+        </div>
+
+        <div class="project-list">
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Enterprise Trading & Portfolio Relational Database</h3>
+              <span class="project-domain">Data Modeling · SQL</span>
+            </div>
+            <p>
+              Architected a 23-table third-normal-form (3NF) relational schema supporting trade execution records, multi-asset client portfolios, advisor relationships, and regulatory compliance logs.
+            </p>
+            <div class="project-outcome">
+              <strong>Key Deliverable:</strong> Eliminated update anomalies via full ER normalization, built multi-join analytical reporting views, and defined indexing strategies for high-frequency portfolio queries.
+            </div>
+            <div class="tag-row">
+              <span class="tag">SQL</span>
+              <span class="tag">3NF Normalization</span>
+              <span class="tag">ER Modeling</span>
+              <span class="tag">Compliance Indexing</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Full-Stack Stadium Ticketing & Revenue System</h3>
+              <span class="project-domain">Web Application · RBAC</span>
+            </div>
+            <p>
+              Engineered an end-to-end transactional platform uniting customer ticket purchasing, venue inventory management, and executive revenue dashboards across three distinct user permission tiers.
+            </p>
+            <div class="project-outcome">
+              <strong>Key Deliverable:</strong> Implemented salted password hashing, session-secured RBAC (Customer / Staff / Admin), full CRUD operations, and live SQL sales-reconciliation views.
+            </div>
+            <div class="tag-row">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">RBAC</span>
+              <span class="tag">Auth & Security</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Enterprise Network & Hybrid Cloud Architecture</h3>
+              <span class="project-domain">Infrastructure · Azure</span>
+            </div>
+            <p>
+              Designed physical and logical enterprise network topology incorporating structured IPv4 subnetting, departmental VLAN segmentation, redundancy planning, and Azure hybrid Active Directory identity sync.
+            </p>
+            <div class="project-outcome">
+              <strong>Key Deliverable:</strong> Produced complete architectural documentation aligning network isolation, unified cloud identity governance, and business continuity controls.
+            </div>
+            <div class="tag-row">
+              <span class="tag">Azure AD</span>
+              <span class="tag">VLAN Segmentation</span>
+              <span class="tag">Subnetting</span>
+              <span class="tag">Security Design</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <h3>Executive Presentations & Systems Briefs</h3>
+              <span class="project-domain">Strategy · Communication</span>
+            </div>
+            <p>
+              Selected recorded briefings translating technical architecture and urban/business systems research into concise executive narratives.
+            </p>
+            <div class="inline-links">
+              <a href="https://www.youtube.com/watch?v=Q165vto5S2Y" target="_blank" rel="noopener">
+                Barcelona Systems & Planning Brief ↗
+              </a>
+              <a href="https://www.youtube.com/watch?v=lEIFQ3Bfk3w" target="_blank" rel="noopener">
+                Information Systems Industry Pitch ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04 Education & Credentials -->
+      <section id="education">
+        <div class="section-head">
+          <h2>04 / Education & Credentials</h2>
+          <span class="sub">Academic Record</span>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-header">
+            <h3>University of Utah — David Eccles School of Business</h3>
+            <span class="dates">Jan 2021 – Dec 2025</span>
+          </div>
+          <p class="edu-degree">Bachelor of Science in Information Systems</p>
+          <p class="edu-details">
+            Core focus across relational database design, business analytics, enterprise networking, financial modeling, and applied systems architecture.
+            <a href="https://eccles.utah.edu/" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 500;">Eccles School ↗</a>
+          </p>
+          <div class="honors-strip">
+            <div class="honor-item"><strong>4× Dean’s List</strong> — Academic honors across four semesters</div>
+            <div class="honor-item"><strong>Adobe Social Impact Challenge</strong> — Runner-Up</div>
+            <div class="honor-item"><strong>Founder & President</strong> — Esports U of U (scaled to 100+ members)</div>
+            <div class="honor-item"><strong>Teaching Assistant</strong> — Spreadsheet Analysis (300+ students)</div>
+          </div>
+        </div>
+
+        <div class="cred-list">
+          <div class="cred-row">
+            <strong>TensorFlow Developer Pathway</strong>
+            <span>AI, NLP, Neural Networks & Time Series</span>
+          </div>
+          <div class="cred-row">
+            <strong>IBM Data Science Fundamentals</strong>
+            <span>Data Analysis & Python Foundations</span>
+          </div>
+          <div class="cred-row">
+            <strong>Power BI Certification</strong>
+            <span>Simplilearn — BI Dashboards & Reporting</span>
+          </div>
+          <div class="cred-row">
+            <strong>Goldman Sachs Risk Job Simulation</strong>
+            <span>Forage Virtual Experience Program</span>
+          </div>
+          <div class="cred-row">
+            <strong>Deloitte Australia — Data Analytics</strong>
+            <span>Forage Virtual Experience Program</span>
+          </div>
+          <div class="cred-row">
+            <strong>Deloitte Australia — Cyber Simulation</strong>
+            <span>Forage Virtual Experience Program</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Technical Stack -->
+      <section id="skills">
+        <div class="section-head">
+          <h2>05 / Technical Stack</h2>
+          <span class="sub">Grouped Capabilities</span>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-box">
+            <h3>Analytics & Business Intelligence</h3>
+            <p>Tableau, Microsoft Power BI, Advanced Excel (Financial Modeling, PivotTables), Statistical Analysis, KPI Dashboarding</p>
+          </div>
+          <div class="stack-box">
+            <h3>Data & Programming</h3>
+            <p>SQL, MySQL (3NF Schema Design), Python (Pandas, ETL Pipelines), PHP, JavaScript, Java, C++, HTML/CSS</p>
+          </div>
+          <div class="stack-box">
+            <h3>Enterprise, Cloud & AI</h3>
+            <p>Salesforce Education Cloud, HubSpot CRM, Microsoft Azure AD, RBAC, Git, TensorFlow, RAG / LLM Workflows</p>
+          </div>
+          <div class="stack-box">
+            <h3>Strategy & Execution</h3>
+            <p>OKR Systems, Stakeholder Management, Product Requirements & Data Flow Specs, Agile Delivery, Investor Readiness</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="contact-box">
+          <div>
+            <h3>Direct Contact</h3>
+            <p>Available for Data Analyst, Business Analyst, Strategy & Operations, and EIR opportunities.</p>
+            <div class="contact-meta">
+              <a href="mailto:prathamshah0103@gmail.com">prathamshah0103@gmail.com</a>
+              <a href="tel:+919594488677">+91 95944 88677</a>
+              <a href="https://www.linkedin.com/in/prathamshah4999" target="_blank" rel="noopener">linkedin.com/in/prathamshah4999</a>
+            </div>
+          </div>
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/export?format=pdf"
+              rel="noopener"
+            >
+              Download PDF ↓
+            </a>
+            <a class="btn btn-secondary" href="mailto:prathamshah0103@gmail.com">
+              Email Me ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const links = [...document.querySelectorAll('.rail-nav a')];
+      const sections = links
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      if (!('IntersectionObserver' in window) || !sections.length) return;
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            links.forEach(link => {
+              link.classList.toggle(
+                'active',
+                link.getAttribute('href') === '#' + entry.target.id
+              );
+            });
+          });
+        },
+        { rootMargin: '-18% 0px -68% 0px' }
+      );
+
+      sections.forEach(sec => observer.observe(sec));
+    })();
+  </script>
+</body>
+</html>
