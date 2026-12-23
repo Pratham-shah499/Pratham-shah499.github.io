@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pratham Shah | Strategy, Analytics &amp; Systems</title>
+  <title>Pratham Shah | Strategy, Analytics & Systems</title>
   <meta
     name="description"
     content="Pratham Shah, Information Systems graduate from the University of Utah turning operational data into executive clarity, financial models, and scalable products."
@@ -159,7 +159,6 @@
       background: rgba(29, 29, 31, 0.05);
     }
 
-    /* Core Pill Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -272,7 +271,6 @@
       text-decoration: underline;
     }
 
-    /* Apple Hardware Style Visual Stage */
     .hero-stage {
       display: grid;
       grid-template-columns: 42% 58%;
@@ -283,13 +281,13 @@
         0 20px 50px rgba(10, 22, 40, 0.1),
         0 2px 8px rgba(10, 22, 40, 0.04);
       background: var(--midnight);
-      min-height: 340px;
+      min-height: 360px;
     }
 
     .stage-portrait {
       position: relative;
       background: #dce2ec;
-      min-height: 340px;
+      min-height: 360px;
       overflow: hidden;
     }
 
@@ -321,7 +319,6 @@
       letter-spacing: -0.01em;
     }
 
-    /* Sculpted Deep Sapphire Glass Impact Panel */
     .stage-impact {
       position: relative;
       padding: 32px 36px;
@@ -351,28 +348,29 @@
 
     .proof-row {
       display: grid;
-      grid-template-columns: 140px minmax(0, 1fr);
+      grid-template-columns: 148px minmax(0, 1fr);
       align-items: center;
       gap: 20px;
-      padding: 20px 0;
+      padding: 18px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .proof-row:first-child {
-      padding-top: 4px;
+      padding-top: 2px;
     }
 
     .proof-row:last-child {
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       border-bottom: none;
     }
 
     .proof-metric {
-      font-size: clamp(26px, 2.8vw, 34px);
+      font-size: clamp(24px, 2.6vw, 32px);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.05;
       color: var(--white);
+      font-variant-numeric: tabular-nums;
     }
 
     .proof-desc {
@@ -381,7 +379,6 @@
       color: rgba(255, 255, 255, 0.82);
     }
 
-    /* Quiet Institutional Trust Bar */
     .trust-bar {
       margin-top: 22px;
       text-align: center;
@@ -392,7 +389,7 @@
     }
 
     /* ==========================================================================
-       3. APPLE "GET TO KNOW THE WORK" HORIZONTAL VISUAL SHOWCASE
+       3. HORIZONTAL VISUAL SHOWCASE WITH ORGANIZATION LOGO CHIPS
        ========================================================================== */
     .work-section {
       background: var(--white);
@@ -445,18 +442,18 @@
       transition: transform 160ms ease, background 160ms ease, opacity 160ms ease;
     }
 
-    .circle-glass-btn:hover {
+    .circle-glass-btn:hover:not(:disabled) {
       background: var(--white);
       transform: scale(1.04);
     }
 
-    .circle-glass-btn:active {
+    .circle-glass-btn:active:not(:disabled) {
       transform: scale(0.96);
     }
 
-    /* Horizontal Card Rail */
-    .work-rail-wrap {
-      position: relative;
+    .circle-glass-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
     }
 
     .work-rail {
@@ -515,6 +512,45 @@
       display: block;
     }
 
+    /* Frosted white logo chip in top left corner of every Work card visual */
+    .work-logo-chip {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      height: 34px;
+      min-width: 48px;
+      max-width: 132px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 4px 14px rgba(10, 22, 40, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .work-logo-chip img {
+      max-height: 22px;
+      max-width: 104px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .work-logo-chip.is-fallback::after {
+      content: attr(data-fallback);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--midnight);
+      white-space: nowrap;
+    }
+
     .work-body {
       padding: 22px 22px 24px;
       display: flex;
@@ -571,7 +607,7 @@
     }
 
     /* ==========================================================================
-       4. SCULPTED DEEP SAPPHIRE CAPABILITIES & BRIEFINGS BAND
+       4. SCULPTED DEEP SAPPHIRE CAPABILITIES & EMBEDDED BRIEFINGS BAND
        ========================================================================== */
     .sapphire-band {
       background:
@@ -584,7 +620,7 @@
 
     .sapphire-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 40px;
       align-items: start;
     }
@@ -598,7 +634,6 @@
       max-width: 480px;
     }
 
-    /* Apple Liquid Glass Segmented Control (Dark) */
     .segmented-control {
       position: relative;
       display: inline-flex;
@@ -644,7 +679,6 @@
       color: var(--ink-primary);
     }
 
-    /* Dark Glass Capability Panel */
     .capability-panel {
       margin-top: 20px;
       padding: 24px 26px;
@@ -699,12 +733,11 @@
       flex-shrink: 0;
     }
 
-    /* Right Column: Recorded Executive Briefings */
+    /* Inline 16:9 Embedded Video Cards */
     .briefings-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding-top: 8px;
+      gap: 16px;
     }
 
     .briefings-label {
@@ -714,54 +747,52 @@
       letter-spacing: -0.01em;
     }
 
-    .video-card {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 20px 22px;
+    .video-embed-card {
       border-radius: var(--radius-card);
       background: var(--glass-dark);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       border: 1px solid var(--glass-dark-rim);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+      overflow: hidden;
+      transition: transform 180ms ease, border-color 180ms ease;
     }
 
-    .video-card:hover {
+    .video-embed-card:hover {
       transform: translateY(-2px);
-      background: var(--glass-dark-hover);
       border-color: rgba(255, 255, 255, 0.28);
     }
 
-    .play-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 102, 204, 0.36);
-      border: 1px solid rgba(124, 183, 255, 0.45);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.25);
-      transition: background 180ms ease, transform 180ms ease;
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #060d18;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .video-card:hover .play-circle {
-      background: var(--blue);
-      transform: scale(1.05);
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-meta {
+      padding: 15px 18px 17px;
     }
 
     .video-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--white);
       line-height: 1.3;
     }
 
     .video-sub {
-      margin-top: 5px;
+      margin-top: 4px;
       font-size: 13px;
       color: rgba(255, 255, 255, 0.68);
       line-height: 1.45;
@@ -792,16 +823,54 @@
       border-bottom: 1px solid var(--hairline);
     }
 
+    .ledger-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .ledger-logo {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      background: var(--white);
+      border: 1px solid rgba(29, 29, 31, 0.09);
+      box-shadow: 0 2px 8px rgba(10, 22, 40, 0.05);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ledger-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ledger-logo.is-fallback::after {
+      content: attr(data-fallback);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--blue);
+    }
+
     .ledger-top {
+      flex: 1;
+      min-width: 0;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 4px 12px;
     }
 
     .ledger-role {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--ink-primary);
       letter-spacing: -0.015em;
@@ -813,19 +882,19 @@
     }
 
     .ledger-meta {
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 500;
       color: var(--ink-muted);
     }
 
     .ledger-outcome {
-      margin-top: 6px;
+      margin-top: 8px;
+      padding-left: 49px;
       font-size: 14.2px;
       line-height: 1.52;
       color: var(--ink-secondary);
     }
 
-    /* Sticky Apple Cool Silver Education Card */
     .edu-sticky {
       position: sticky;
       top: 78px;
@@ -835,16 +904,22 @@
       border: 1px solid rgba(29, 29, 31, 0.06);
     }
 
+    .edu-header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
     .edu-kicker {
       font-size: 12px;
       font-weight: 600;
       color: var(--blue);
-      margin-bottom: 8px;
       display: block;
     }
 
     .edu-school {
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
@@ -857,7 +932,7 @@
     }
 
     .edu-degree {
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 14px;
       font-weight: 500;
       color: var(--ink-secondary);
@@ -965,7 +1040,7 @@
       overflow-y: auto;
       border-radius: var(--radius-stage);
       padding: 28px 30px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(28px) saturate(190%);
       -webkit-backdrop-filter: blur(28px) saturate(190%);
       border: 1px solid rgba(255, 255, 255, 0.95);
@@ -1056,7 +1131,6 @@
       color: var(--blue);
     }
 
-    /* Floating Liquid Glass Toast */
     .glass-toast {
       position: fixed;
       left: 50%;
@@ -1166,6 +1240,10 @@
         font-size: 12px;
       }
 
+      .ledger-outcome {
+        padding-left: 0;
+      }
+
       .closing-dock {
         padding: 26px 20px;
       }
@@ -1251,7 +1329,7 @@
               onerror="this.src='https://placehold.co/520x560/e8edf5/1d1d1f?text=Pratham+Shah'"
             />
             <figcaption class="portrait-glass-badge">
-              Pratham Shah · 4× Dean’s List · Mumbai &amp; Salt Lake City
+              Pratham Shah · 4× Dean’s List · Mumbai & Salt Lake City
             </figcaption>
           </figure>
 
@@ -1259,7 +1337,7 @@
             <div class="proof-list">
               <div class="proof-row">
                 <div class="proof-metric">30,000+</div>
-                <p class="proof-desc">Institutional student records audited &amp; modeled at UPSI Malaysia</p>
+                <p class="proof-desc">Institutional student records audited and modeled at UPSI Malaysia</p>
               </div>
               <div class="proof-row">
                 <div class="proof-metric">300+</div>
@@ -1267,19 +1345,23 @@
               </div>
               <div class="proof-row">
                 <div class="proof-metric">23 Tables</div>
-                <p class="proof-desc">Third Normal Form institutional trading &amp; portfolio SQL database engineered</p>
+                <p class="proof-desc">Normalized relational trading and portfolio architecture engineered in SQL</p>
+              </div>
+              <div class="proof-row">
+                <div class="proof-metric">100+</div>
+                <p class="proof-desc">Community members scaled inside a recognized University of Utah student organization</p>
               </div>
             </div>
           </div>
         </div>
 
         <p class="trust-bar">
-          University of Utah · Offee · UPSI Malaysia · ACE EdVenture · Goldman Sachs &amp; Deloitte Virtual Simulations
+          David Eccles School of Business · Offee · UPSI Malaysia · ACE EdVenture Group
         </p>
       </div>
     </section>
 
-    <!-- 3. APPLE "GET TO KNOW THE WORK" HORIZONTAL VISUAL SHOWCASE -->
+    <!-- 3. HORIZONTAL VISUAL WORK SHOWCASE WITH LOGO CHIPS -->
     <section class="work-section" id="work">
       <div class="container">
         <div class="work-header">
@@ -1287,191 +1369,245 @@
             <h2 class="section-heading">Selected work.</h2>
             <p class="section-subtitle">Click any engagement for the executive brief.</p>
           </div>
-
-          <div class="carousel-controls" aria-label="Scroll work gallery">
-            <button type="button" class="circle-glass-btn" id="prevWork" aria-label="Previous engagement">←</button>
-            <button type="button" class="circle-glass-btn" id="nextWork" aria-label="Next engagement">→</button>
+          <div class="carousel-controls">
+            <button type="button" class="circle-glass-btn" id="railPrev" aria-label="Previous project">←</button>
+            <button type="button" class="circle-glass-btn" id="railNext" aria-label="Next project">→</button>
           </div>
         </div>
 
-        <div class="work-rail-wrap">
-          <div class="work-rail" id="workRail">
-            <!-- Card 1: Offee -->
-            <button type="button" class="work-card" data-brief="offee">
-              <div class="work-visual" aria-hidden="true">
-                <svg viewBox="0 0 340 196" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <radialGradient id="g1" cx="50%" cy="50%" r="55%">
-                      <stop offset="0%" stop-color="#388BFD" stop-opacity="0.35" />
-                      <stop offset="100%" stop-color="#0B1930" stop-opacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <rect width="340" height="196" fill="url(#g1)" />
-                  <circle cx="170" cy="98" r="64" stroke="rgba(255,255,255,0.12)" stroke-width="10" />
-                  <circle cx="170" cy="98" r="64" stroke="#4DA3FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="295 402" transform="rotate(-90 170 98)" />
-                  <circle cx="170" cy="98" r="44" stroke="rgba(255,255,255,0.1)" stroke-width="8" />
-                  <circle cx="170" cy="98" r="44" stroke="#93C5FD" stroke-width="8" stroke-linecap="round" stroke-dasharray="215 276" transform="rotate(-90 170 98)" />
-                  <circle cx="170" cy="98" r="24" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
-                  <circle cx="170" cy="98" r="6" fill="#FFFFFF" />
-                </svg>
+        <div class="work-rail" id="workRail">
+          <!-- Card 1: Offee -->
+          <button type="button" class="work-card" data-brief="offee">
+            <div class="work-visual">
+              <div class="work-logo-chip" data-fallback="OFFEE">
+                <img
+                  src="assets/img/logo-offee.png"
+                  alt="Offee logo"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                />
               </div>
-              <div class="work-body">
-                <div>
-                  <span class="work-cat">Strategy &amp; Operations</span>
-                  <h3 class="work-title">Offee Institutional Scale</h3>
-                  <p class="work-summary">
-                    Leading executive OKR dashboards, University of Mumbai PLAT rollouts, and internal AI workflows from the Founder’s Office.
-                  </p>
-                </div>
-                <span class="read-pill">Read brief ↗</span>
+              <svg viewBox="0 0 340 196" fill="none" aria-hidden="true">
+                <circle cx="170" cy="108" r="76" stroke="rgba(124,183,255,0.22)" stroke-width="10" stroke-dasharray="310 170" transform="rotate(-110 170 108)" />
+                <circle cx="170" cy="108" r="54" stroke="rgba(77,163,255,0.52)" stroke-width="10" stroke-dasharray="230 120" transform="rotate(20 170 108)" />
+                <circle cx="170" cy="108" r="32" stroke="rgba(180,218,255,0.85)" stroke-width="9" stroke-dasharray="155 60" transform="rotate(-40 170 108)" />
+                <circle cx="170" cy="108" r="6" fill="#ffffff" />
+              </svg>
+            </div>
+            <div class="work-body">
+              <div>
+                <span class="work-cat">Strategy & Operations</span>
+                <h3 class="work-title">Offee Institutional Scale</h3>
+                <p class="work-summary">Leading executive OKR dashboards, University of Mumbai PLAT rollouts, and internal AI workflows from the Founder’s Office.</p>
               </div>
-            </button>
+              <span class="read-pill">Read brief ↗</span>
+            </div>
+          </button>
 
-            <!-- Card 2: UPSI -->
-            <button type="button" class="work-card" data-brief="upsi">
-              <div class="work-visual visual-silver" aria-hidden="true">
-                <svg viewBox="0 0 340 196" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="areaBlue" x1="0" y1="36" x2="0" y2="170" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#0066CC" stop-opacity="0.28" />
-                      <stop offset="100%" stop-color="#0066CC" stop-opacity="0.02" />
-                    </linearGradient>
-                  </defs>
-                  <line x1="28" y1="158" x2="312" y2="158" stroke="rgba(29,29,31,0.1)" stroke-width="1" />
-                  <line x1="28" y1="118" x2="312" y2="118" stroke="rgba(29,29,31,0.06)" stroke-width="1" stroke-dasharray="4 4" />
-                  <line x1="28" y1="78" x2="312" y2="78" stroke="rgba(29,29,31,0.06)" stroke-width="1" stroke-dasharray="4 4" />
-                  <path d="M28 148 C78 142, 102 108, 146 92 C190 76, 224 54, 266 48 C288 45, 300 42, 312 38 L312 158 L28 158 Z" fill="url(#areaBlue)" />
-                  <path d="M28 148 C78 142, 102 108, 146 92 C190 76, 224 54, 266 48 C288 45, 300 42, 312 38" stroke="#0066CC" stroke-width="3" stroke-linecap="round" />
-                  <circle cx="146" cy="92" r="5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.5" />
-                  <circle cx="266" cy="48" r="5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.5" />
-                </svg>
+          <!-- Card 2: UPSI -->
+          <button type="button" class="work-card" data-brief="upsi">
+            <div class="work-visual visual-silver">
+              <div class="work-logo-chip" data-fallback="UPSI">
+                <img
+                  src="assets/img/logo-upsi.png"
+                  alt="UPSI logo"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                />
               </div>
-              <div class="work-body">
-                <div>
-                  <span class="work-cat">Data Analytics</span>
-                  <h3 class="work-title">UPSI Institutional Data Audit</h3>
-                  <p class="work-summary">
-                    Exploratory analysis across 30,000+ student records to surface academic risk patterns and modernize faculty AI training.
-                  </p>
-                </div>
-                <span class="read-pill">Read brief ↗</span>
+              <svg viewBox="0 0 340 196" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="upsiArea" x1="0" y1="36" x2="0" y2="178" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0066cc" stop-opacity="0.24" />
+                    <stop offset="100%" stop-color="#0066cc" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <line x1="20" y1="74" x2="320" y2="74" stroke="rgba(29,29,31,0.06)" stroke-width="1" />
+                <line x1="20" y1="114" x2="320" y2="114" stroke="rgba(29,29,31,0.06)" stroke-width="1" />
+                <line x1="20" y1="154" x2="320" y2="154" stroke="rgba(29,29,31,0.06)" stroke-width="1" />
+                <path d="M24 152 C74 146, 102 108, 138 98 C186 85, 224 64, 272 52 C294 46, 308 42, 322 39 L322 178 L24 178 Z" fill="url(#upsiArea)" />
+                <path d="M24 152 C74 146, 102 108, 138 98 C186 85, 224 64, 272 52 C294 46, 308 42, 322 39" stroke="#0066cc" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="138" cy="98" r="5" fill="#ffffff" stroke="#0066cc" stroke-width="3" />
+                <circle cx="272" cy="52" r="5" fill="#ffffff" stroke="#0066cc" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="work-body">
+              <div>
+                <span class="work-cat">Data Analytics</span>
+                <h3 class="work-title">UPSI Institutional Data Audit</h3>
+                <p class="work-summary">Exploratory analysis across 30,000+ student records to surface academic risk patterns and modernize faculty AI training.</p>
               </div>
-            </button>
+              <span class="read-pill">Read brief ↗</span>
+            </div>
+          </button>
 
-            <!-- Card 3: Trading & Portfolio DB -->
-            <button type="button" class="work-card" data-brief="trading">
-              <div class="work-visual" aria-hidden="true">
-                <svg viewBox="0 0 340 196" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <line x1="170" y1="98" x2="84" y2="54" stroke="rgba(147,197,253,0.45)" stroke-width="1.5" />
-                  <line x1="170" y1="98" x2="256" y2="54" stroke="rgba(147,197,253,0.45)" stroke-width="1.5" />
-                  <line x1="170" y1="98" x2="84" y2="144" stroke="rgba(147,197,253,0.45)" stroke-width="1.5" />
-                  <line x1="170" y1="98" x2="256" y2="144" stroke="rgba(147,197,253,0.45)" stroke-width="1.5" />
-                  <rect x="136" y="76" width="68" height="44" rx="12" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" />
-                  <circle cx="170" cy="98" r="7" fill="#4DA3FF" />
-                  <rect x="52" y="38" width="64" height="32" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
-                  <rect x="224" y="38" width="64" height="32" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
-                  <rect x="52" y="128" width="64" height="32" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
-                  <rect x="224" y="128" width="64" height="32" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
-                </svg>
+          <!-- Card 3: Trading & Portfolio DB (University of Utah) -->
+          <button type="button" class="work-card" data-brief="trading">
+            <div class="work-visual">
+              <div class="work-logo-chip" data-fallback="U OF UTAH">
+                <img
+                  src="assets/img/logo-utah.png"
+                  alt="University of Utah logo"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                />
               </div>
-              <div class="work-body">
-                <div>
-                  <span class="work-cat">Financial Systems</span>
-                  <h3 class="work-title">Trading &amp; Portfolio Database</h3>
-                  <p class="work-summary">
-                    Engineered a 23 table relational architecture covering multi asset client portfolios, trade execution, and compliance indexing.
-                  </p>
-                </div>
-                <span class="read-pill">Read brief ↗</span>
+              <svg viewBox="0 0 340 196" fill="none" aria-hidden="true">
+                <line x1="76" y1="84" x2="170" y2="118" stroke="rgba(124,183,255,0.42)" stroke-width="1.6" />
+                <line x1="264" y1="84" x2="170" y2="118" stroke="rgba(124,183,255,0.42)" stroke-width="1.6" />
+                <line x1="76" y1="154" x2="170" y2="118" stroke="rgba(124,183,255,0.42)" stroke-width="1.6" />
+                <line x1="264" y1="154" x2="170" y2="118" stroke="rgba(124,183,255,0.42)" stroke-width="1.6" />
+                <rect x="44" y="68" width="64" height="32" rx="8" fill="rgba(255,255,255,0.08)" stroke="rgba(180,218,255,0.34)" stroke-width="1.2" />
+                <rect x="232" y="68" width="64" height="32" rx="8" fill="rgba(255,255,255,0.08)" stroke="rgba(180,218,255,0.34)" stroke-width="1.2" />
+                <rect x="44" y="138" width="64" height="32" rx="8" fill="rgba(255,255,255,0.08)" stroke="rgba(180,218,255,0.34)" stroke-width="1.2" />
+                <rect x="232" y="138" width="64" height="32" rx="8" fill="rgba(255,255,255,0.08)" stroke="rgba(180,218,255,0.34)" stroke-width="1.2" />
+                <rect x="132" y="96" width="76" height="44" rx="11" fill="rgba(255,255,255,0.14)" stroke="rgba(124,183,255,0.85)" stroke-width="1.8" />
+                <circle cx="170" cy="118" r="6" fill="#4da3ff" />
+              </svg>
+            </div>
+            <div class="work-body">
+              <div>
+                <span class="work-cat">Financial Systems</span>
+                <h3 class="work-title">Trading & Portfolio Database</h3>
+                <p class="work-summary">Engineered a 23 table relational architecture covering multi asset client portfolios, trade execution, and compliance indexing.</p>
               </div>
-            </button>
+              <span class="read-pill">Read brief ↗</span>
+            </div>
+          </button>
 
-            <!-- Card 4: Stadium Ticketing -->
-            <button type="button" class="work-card" data-brief="stadium">
-              <div class="work-visual visual-silver" aria-hidden="true">
-                <svg viewBox="0 0 340 196" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="56" y="112" width="38" height="48" rx="8" fill="#CBD5E1" />
-                  <rect x="108" y="88" width="38" height="72" rx="8" fill="#93C5FD" />
-                  <rect x="160" y="64" width="38" height="96" rx="8" fill="#3B82F6" />
-                  <rect x="212" y="42" width="38" height="118" rx="8" fill="#0066CC" />
-                  <rect x="264" y="76" width="22" height="84" rx="8" fill="#1E3A8A" opacity="0.22" />
-                  <line x1="40" y1="160" x2="300" y2="160" stroke="rgba(29,29,31,0.14)" stroke-width="1.5" />
-                </svg>
+          <!-- Card 4: Stadium Ticketing System (University of Utah) -->
+          <button type="button" class="work-card" data-brief="ticketing">
+            <div class="work-visual visual-silver">
+              <div class="work-logo-chip" data-fallback="U OF UTAH">
+                <img
+                  src="assets/img/logo-utah.png"
+                  alt="University of Utah logo"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                />
               </div>
-              <div class="work-body">
-                <div>
-                  <span class="work-cat">Product &amp; Systems</span>
-                  <h3 class="work-title">Stadium Ticketing &amp; Revenue</h3>
-                  <p class="work-summary">
-                    Built a transactional ticketing platform uniting tiered role security, venue inventory, and live sales reconciliation.
-                  </p>
-                </div>
-                <span class="read-pill">Read brief ↗</span>
+              <svg viewBox="0 0 340 196" fill="none" aria-hidden="true">
+                <line x1="36" y1="84" x2="304" y2="84" stroke="rgba(29,29,31,0.07)" stroke-width="1" />
+                <line x1="36" y1="120" x2="304" y2="120" stroke="rgba(29,29,31,0.07)" stroke-width="1" />
+                <line x1="36" y1="158" x2="304" y2="158" stroke="rgba(29,29,31,0.12)" stroke-width="1.2" />
+                <rect x="52" y="122" width="32" height="36" rx="6" fill="rgba(0,102,204,0.28)" />
+                <rect x="100" y="102" width="32" height="56" rx="6" fill="rgba(0,102,204,0.44)" />
+                <rect x="148" y="88" width="32" height="70" rx="6" fill="rgba(0,102,204,0.62)" />
+                <rect x="196" y="74" width="32" height="84" rx="6" fill="rgba(0,102,204,0.8)" />
+                <rect x="244" y="56" width="32" height="102" rx="6" fill="#0066cc" />
+                <path d="M68 112 L116 92 L164 78 L212 64 L260 44" stroke="#0a1628" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" />
+              </svg>
+            </div>
+            <div class="work-body">
+              <div>
+                <span class="work-cat">Web Systems & Security</span>
+                <h3 class="work-title">Stadium Ticketing & Revenue System</h3>
+                <p class="work-summary">Full stack platform uniting ticket purchasing, role based access control, and live SQL sales dashboards in PHP and MySQL.</p>
               </div>
-            </button>
-          </div>
+              <span class="read-pill">Read brief ↗</span>
+            </div>
+          </button>
+
+          <!-- Card 5: Enterprise Network & Cloud Architecture (University of Utah) -->
+          <button type="button" class="work-card" data-brief="network">
+            <div class="work-visual">
+              <div class="work-logo-chip" data-fallback="U OF UTAH">
+                <img
+                  src="assets/img/logo-utah.png"
+                  alt="University of Utah logo"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                />
+              </div>
+              <svg viewBox="0 0 340 196" fill="none" aria-hidden="true">
+                <path d="M170 72 L170 104 M170 104 L84 144 M170 104 L170 144 M170 104 L256 144" stroke="rgba(124,183,255,0.45)" stroke-width="1.8" />
+                <rect x="128" y="42" width="136" height="32" rx="16" fill="rgba(77,163,255,0.22)" stroke="rgba(124,183,255,0.75)" stroke-width="1.4" />
+                <circle cx="150" cy="58" r="5" fill="#7cb7ff" />
+                <line x1="166" y1="58" x2="244" y2="58" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round" />
+                <rect x="134" y="92" width="72" height="26" rx="7" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.38)" stroke-width="1.2" />
+                <rect x="52" y="140" width="64" height="26" rx="7" fill="rgba(255,255,255,0.08)" stroke="rgba(180,218,255,0.36)" stroke-width="1.2" />
+                <rect x="138" y="140" width="64" height="26" rx="7" fill="rgba(255,255,255,0.08)" stroke="rgba(180,218,255,0.36)" stroke-width="1.2" />
+                <rect x="224" y="140" width="64" height="26" rx="7" fill="rgba(255,255,255,0.08)" stroke="rgba(180,218,255,0.36)" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="work-body">
+              <div>
+                <span class="work-cat">Cloud Infrastructure</span>
+                <h3 class="work-title">Enterprise Network Architecture</h3>
+                <p class="work-summary">Hybrid topology design pairing structured IPv4 subnetting, departmental VLAN segmentation, and Azure Active Directory sync.</p>
+              </div>
+              <span class="read-pill">Read brief ↗</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 4. SCULPTED DEEP SAPPHIRE CAPABILITIES & BRIEFINGS BAND -->
+    <!-- 4. SCULPTED DEEP SAPPHIRE CAPABILITIES & EMBEDDED VIDEO BRIEFINGS -->
     <section class="sapphire-band" id="capabilities">
       <div class="container">
         <div class="sapphire-grid">
-          <!-- Left: Interactive Segmented Capabilities -->
+          <!-- Left: Interactive Capabilities Panel -->
           <div>
-            <h2 class="sapphire-heading">Built for the room where decisions happen.</h2>
+            <h2 class="sapphire-heading">Turning ambiguity into executable systems.</h2>
 
-            <div class="segmented-control" role="tablist" aria-label="Capability Areas" id="capTabs">
-              <div class="segmented-slider" id="capSlider" aria-hidden="true"></div>
-              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-cap="strategy">Strategy &amp; Ops</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cap="analytics">Analytics &amp; BI</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cap="systems">Systems &amp; AI</button>
+            <div class="segmented-control" role="tablist" aria-label="Capability Pillars">
+              <div class="segmented-slider" id="segSlider" aria-hidden="true"></div>
+              <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-cap="strategy">Strategy & Ops</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cap="analytics">Analytics & BI</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-cap="systems">Systems & AI</button>
             </div>
 
             <div class="capability-panel" id="capPanel" role="tabpanel">
-              <p class="cap-summary" id="capSummary"></p>
-              <div class="cap-rows" id="capRows"></div>
+              <p class="cap-summary" id="capSummary">
+                Bridging executive intent and day to day delivery through clear ownership, governance trackers, and institutional readiness.
+              </p>
+              <div class="cap-rows" id="capRows">
+                <div class="cap-row"><span class="cap-dot"></span>OKR & KPI architecture across cross functional teams</div>
+                <div class="cap-row"><span class="cap-dot"></span>Investor memos, compliance filings & partnership rollouts</div>
+                <div class="cap-row"><span class="cap-dot"></span>Structured product requirements & data flow specifications</div>
+                <div class="cap-row"><span class="cap-dot"></span>Executive reporting cadences that surface bottlenecks early</div>
+              </div>
             </div>
           </div>
 
-          <!-- Right: Recorded Executive Briefings -->
+          <!-- Right: Embedded On Page Video Briefings -->
           <div class="briefings-col">
             <span class="briefings-label">Recorded Executive Briefings</span>
 
-            <a
-              class="video-card"
-              href="https://www.youtube.com/watch?v=Q165vto5S2Y"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="play-circle" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M5 3.2L13 8L5 12.8V3.2Z" fill="#FFFFFF" />
-                </svg>
+            <article class="video-embed-card">
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/Q165vto5S2Y?rel=0&playsinline=1"
+                  title="Barcelona Systems and Planning Brief"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
               </div>
-              <div>
-                <h3 class="video-title">Barcelona Systems &amp; Planning Brief</h3>
-                <p class="video-sub">Systems thinking and urban decision narrative · Watch on YouTube ↗</p>
+              <div class="video-meta">
+                <h3 class="video-title">Barcelona Systems & Planning Brief</h3>
+                <p class="video-sub">Research synthesis and structured planning narrative playable directly on this page.</p>
               </div>
-            </a>
+            </article>
 
-            <a
-              class="video-card"
-              href="https://www.youtube.com/watch?v=lEIFQ3Bfk3w"
-              target="_blank"
-              rel="noopener"
-            >
-              <div class="play-circle" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M5 3.2L13 8L5 12.8V3.2Z" fill="#FFFFFF" />
-                </svg>
+            <article class="video-embed-card">
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/lEIFQ3Bfk3w?rel=0&playsinline=1"
+                  title="Information Systems Industry Pitch"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
               </div>
-              <div>
+              <div class="video-meta">
                 <h3 class="video-title">Information Systems Industry Pitch</h3>
-                <p class="video-sub">Connecting enterprise technology with business outcomes · Watch on YouTube ↗</p>
+                <p class="video-sub">How systems design, analytics, and business operations connect inside modern enterprises.</p>
               </div>
-            </a>
+            </article>
           </div>
         </div>
       </div>
@@ -1481,67 +1617,148 @@
     <section class="track-section" id="experience">
       <div class="container">
         <div class="track-grid">
-          <!-- Left: Experience Ledger -->
+          <!-- Left: Chronological Experience Ledger with Optional Logos -->
           <div>
-            <h2 class="section-heading">Track record.</h2>
-            <p class="section-subtitle">Executive operations, institutional analytics, and quantitative instruction.</p>
+            <h2 class="section-heading">Experience.</h2>
+            <p class="section-subtitle">Consistent execution across analytics, strategy, and operations.</p>
 
             <div class="ledger-list">
               <article class="ledger-row">
-                <div class="ledger-top">
-                  <h3 class="ledger-role">Founder’s Office · <span class="ledger-org">Offee (Orage Digital Pvt. Ltd.)</span></h3>
-                  <span class="ledger-meta">Oct 2026 to Present · Mumbai</span>
+                <div class="ledger-head">
+                  <div class="ledger-logo" data-fallback="OF">
+                    <img
+                      src="assets/img/logo-offee.png"
+                      alt="Offee logo"
+                      loading="lazy"
+                      onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                    />
+                  </div>
+                  <div class="ledger-top">
+                    <h3 class="ledger-role">Founder’s Office · <span class="ledger-org">Offee</span></h3>
+                    <span class="ledger-meta">Oct 2026 to Present · Mumbai</span>
+                  </div>
                 </div>
                 <p class="ledger-outcome">
-                  Partnering directly with executive leadership on investor readiness, University of Mumbai PLAT rollouts, OKR dashboards, and internal AI workflows.
+                  Partner with executive leadership on investor readiness, University of Mumbai PLAT rollouts, National Startup Awards 6.0 filings, OKR dashboards, and internal AI workflow tooling.
                 </p>
               </article>
 
               <article class="ledger-row">
-                <div class="ledger-top">
-                  <h3 class="ledger-role">Data Analyst Intern · <span class="ledger-org">Universiti Pendidikan Sultan Idris (UPSI)</span></h3>
-                  <span class="ledger-meta">Apr to May 2026 · Malaysia</span>
+                <div class="ledger-head">
+                  <div class="ledger-logo" data-fallback="UP">
+                    <img
+                      src="assets/img/logo-upsi.png"
+                      alt="UPSI logo"
+                      loading="lazy"
+                      onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                    />
+                  </div>
+                  <div class="ledger-top">
+                    <h3 class="ledger-role">Data Analyst Intern · <span class="ledger-org">UPSI</span></h3>
+                    <span class="ledger-meta">Apr to May 2026 · Perak, Malaysia</span>
+                  </div>
                 </div>
                 <p class="ledger-outcome">
-                  Audited 30,000+ student records in Python to resolve reporting gaps and built ChatGPT institutional training modules.
+                  Conducted exploratory analysis across 30,000+ student records to identify reporting gaps and designed practical LLM training modules for institutional teams.
                 </p>
               </article>
 
               <article class="ledger-row">
-                <div class="ledger-top">
-                  <h3 class="ledger-role">Teaching Assistant · <span class="ledger-org">University of Utah (Eccles School)</span></h3>
-                  <span class="ledger-meta">Aug to Dec 2025 · Salt Lake City</span>
+                <div class="ledger-head">
+                  <div class="ledger-logo" data-fallback="UU">
+                    <img
+                      src="assets/img/logo-utah.png"
+                      alt="University of Utah logo"
+                      loading="lazy"
+                      onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                    />
+                  </div>
+                  <div class="ledger-top">
+                    <h3 class="ledger-role">Teaching Assistant · <span class="ledger-org">University of Utah</span></h3>
+                    <span class="ledger-meta">Aug to Dec 2025 · Salt Lake City</span>
+                  </div>
                 </div>
                 <p class="ledger-outcome">
-                  Guided 300+ business students through Excel financial modeling, PivotTables, and quantitative case analysis.
+                  Guided 300+ business undergraduates through Excel financial modeling, PivotTables, and quantitative case analysis while streamlining Canvas grading cycles.
                 </p>
               </article>
 
               <article class="ledger-row">
-                <div class="ledger-top">
-                  <h3 class="ledger-role">Business &amp; Technology Strategy Intern · <span class="ledger-org">ACE EdVenture Group</span></h3>
-                  <span class="ledger-meta">May 2023 to May 2024 · Remote</span>
+                <div class="ledger-head">
+                  <div class="ledger-logo" data-fallback="EU">
+                    <img
+                      src="assets/img/logo-utah.png"
+                      alt="Esports U of U logo"
+                      loading="lazy"
+                      onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                    />
+                  </div>
+                  <div class="ledger-top">
+                    <h3 class="ledger-role">Founder & President · <span class="ledger-org">Esports U of U</span></h3>
+                    <span class="ledger-meta">Jul to Dec 2025 · Salt Lake City</span>
+                  </div>
                 </div>
                 <p class="ledger-outcome">
-                  Mapped fintech operational workflows and built executive KPI dashboards in Tableau and Excel.
+                  Built a recognized student organization from scratch, establishing governance, officer structure, fundraising, and events for 100+ active members.
                 </p>
               </article>
 
               <article class="ledger-row">
-                <div class="ledger-top">
-                  <h3 class="ledger-role">Operations &amp; Analytics Intern · <span class="ledger-org">Shalibhadra Medical Stores</span></h3>
-                  <span class="ledger-meta">2019 to 2020 · Mumbai</span>
+                <div class="ledger-head">
+                  <div class="ledger-logo" data-fallback="AC">
+                    <img
+                      src="assets/img/logo-ace.png"
+                      alt="ACE EdVenture Group logo"
+                      loading="lazy"
+                      onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                    />
+                  </div>
+                  <div class="ledger-top">
+                    <h3 class="ledger-role">Business & Technology Strategy Intern · <span class="ledger-org">ACE EdVenture Group</span></h3>
+                    <span class="ledger-meta">May 2023 to May 2024 · Remote</span>
+                  </div>
                 </div>
                 <p class="ledger-outcome">
-                  Conducted stock audits and built inventory reconciliation trackers to improve margin transparency.
+                  Mapped end to end fintech workflows, created Excel and Tableau KPI dashboards, and prepared weekly progress briefs for business development leadership.
+                </p>
+              </article>
+
+              <article class="ledger-row">
+                <div class="ledger-head">
+                  <div class="ledger-logo" data-fallback="SM">
+                    <img
+                      src="assets/img/logo-shalibhadra.png"
+                      alt="Shalibhadra Medical Stores logo"
+                      loading="lazy"
+                      onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                    />
+                  </div>
+                  <div class="ledger-top">
+                    <h3 class="ledger-role">Operations & Analytics Intern · <span class="ledger-org">Shalibhadra Medical Stores</span></h3>
+                    <span class="ledger-meta">2019 to 2020 · Mumbai</span>
+                  </div>
+                </div>
+                <p class="ledger-outcome">
+                  Built inventory tracking tools and ran internal stock audits to resolve discrepancies and improve financial visibility for store management.
                 </p>
               </article>
             </div>
           </div>
 
-          <!-- Right: Sticky Apple Cool Silver Education Card -->
-          <aside class="edu-sticky" aria-label="Education and Certifications">
-            <span class="edu-kicker">Academic Foundation</span>
+          <!-- Right: Sticky Academic Foundation & Credentials Card -->
+          <aside class="edu-sticky" aria-label="Education and Credentials">
+            <div class="edu-header-row">
+              <div class="ledger-logo" data-fallback="UU">
+                <img
+                  src="assets/img/logo-utah.png"
+                  alt="University of Utah logo"
+                  loading="lazy"
+                  onerror="this.parentElement.classList.add('is-fallback');this.remove();"
+                />
+              </div>
+              <span class="edu-kicker">Academic Foundation</span>
+            </div>
+
             <a
               class="edu-school"
               href="https://eccles.utah.edu/"
@@ -1552,14 +1769,21 @@
             </a>
             <p class="edu-degree">Bachelor of Science in Information Systems · 2021 to 2025</p>
             <p class="edu-honors">
-              4× Dean’s List · Adobe Social Impact Challenge Runner Up · Founder &amp; President, Esports U of U (100+ members)
+              4× Dean’s List · Adobe Social Impact Challenge Runner Up · Founder & President, Esports U of U
             </p>
 
             <div class="edu-divider"></div>
 
-            <h3 class="cert-title">Certifications &amp; Programs</h3>
+            <h3 class="cert-title">Certifications & Simulations</h3>
             <p class="cert-text">
-              TensorFlow Developer (AI, NLP, Neural Networks) · IBM Data Science Fundamentals · Power BI (Simplilearn) · Goldman Sachs Risk Simulation (Forage) · Deloitte Data Analytics &amp; Cyber Simulations (Forage).
+              TensorFlow Developer Pathway (AI, NLP, Neural Networks & Time Series) · IBM Data Science Fundamentals · Power BI Certification (Simplilearn) · Goldman Sachs Risk Job Simulation · Deloitte Australia Data Analytics & Cyber Job Simulations
+            </p>
+
+            <div class="edu-divider"></div>
+
+            <h3 class="cert-title">Core Toolkit</h3>
+            <p class="cert-text">
+              SQL · MySQL · Python (Pandas) · Tableau · Power BI · Advanced Excel · Salesforce · HubSpot · Azure AD · PHP · Git · RAG & LLM Workflows
             </p>
           </aside>
         </div>
@@ -1574,7 +1798,7 @@
         <div>
           <h2 class="dock-heading">Ready to contribute from day one.</h2>
           <p class="dock-sub">
-            Open to Business Analyst, Data Analyst, Strategy &amp; Operations, and Founder’s Office roles.
+            Open to Data Analyst, Business Analyst, Strategy & Operations, and Founder’s Office roles.
           </p>
         </div>
 
@@ -1586,8 +1810,9 @@
           >
             Download Resume PDF
           </a>
-          <button type="button" class="btn btn-glass" id="copyEmailBtn">Copy Email</button>
-          <a class="btn btn-glass" href="tel:+919594488677">+91 95944 88677</a>
+          <button type="button" class="btn btn-glass" id="copyEmailBtn">
+            Copy Email
+          </button>
           <a
             class="btn btn-glass"
             href="https://www.linkedin.com/in/prathamshah4999"
@@ -1604,21 +1829,23 @@
           >
             GitHub ↗
           </a>
-          <a
-            class="btn btn-glass"
-            href="https://docs.google.com/document/d/1kuc7KEuJT7ptTbyLidXUCMQPcfj-UcqoKTvPhR0YPSE/edit?usp=sharing"
-            target="_blank"
-            rel="noopener"
-          >
-            View Google Doc ↗
+          <a class="btn btn-glass" href="tel:+919594488677">
+            +91 95944 88677
           </a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- APPLE LIQUID GLASS SHEET MODAL -->
-  <div class="modal-backdrop" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <!-- EXECUTIVE BRIEF MODAL SHEET -->
+  <div
+    class="modal-backdrop"
+    id="briefModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
     <div class="modal-sheet">
       <div class="modal-top">
         <div>
@@ -1629,256 +1856,305 @@
       </div>
       <div class="modal-body">
         <div class="brief-block">
-          <h4>Context</h4>
+          <h4>Organization</h4>
+          <p id="modalOrg"></p>
+        </div>
+        <div class="brief-block">
+          <h4>Context & Challenge</h4>
           <p id="modalContext"></p>
         </div>
         <div class="brief-block">
-          <h4>Execution</h4>
-          <p id="modalExecution"></p>
+          <h4>Execution & Approach</h4>
+          <p id="modalApproach"></p>
         </div>
         <div class="brief-block brief-outcome">
-          <h4>Measurable Outcome</h4>
+          <h4>Key Outcome</h4>
           <p id="modalOutcome"></p>
         </div>
         <div class="brief-block">
-          <h4>Tools &amp; Methods</h4>
+          <h4>Tools & Scope</h4>
           <p id="modalTools"></p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- FLOATING LIQUID GLASS TOAST -->
-  <div class="glass-toast" id="glassToast" role="status" aria-live="polite">Email copied</div>
+  <!-- FLOATING LIQUID GLASS COPY TOAST -->
+  <div class="glass-toast" id="glassToast" role="status" aria-live="polite">
+    Email copied to clipboard
+  </div>
 
   <script>
     (() => {
-      /* 1. Executive Brief Data (Zero Dashes) */
-      const briefs = {
-        offee: {
-          cat: 'Strategy & Operations · Founder’s Office',
-          title: 'Offee Institutional Scale',
-          context: 'Leadership required unified visibility across institutional rollouts, investor readiness, and internal team performance while scaling the University of Mumbai PLAT assessment program.',
-          execution: 'Translated executive priorities into OKR and KPI reporting dashboards, documented data flow and API specifications, led compliance submissions for National Startup Awards 6.0 and GTU incubation, and developed internal AI knowledge workflows.',
-          outcome: 'Aligned cross functional research, sales, and technology teams around clear milestones, accelerating partner onboarding and executive decision cycles.',
-          tools: 'OKR Architecture · KPI Dashboards · Product & API Specifications · RAG AI Workflows · Investor Readiness'
-        },
-        upsi: {
-          cat: 'Data Analytics · UPSI Malaysia',
-          title: 'UPSI Institutional Data Audit',
-          context: 'University administrators needed clear analytical visibility into academic performance trends and reporting inconsistencies across 30,000+ historical student records.',
-          execution: 'Conducted structured exploratory data analysis and data cleaning in Python using Pandas, surfacing record anomalies and cohort performance drivers while designing practical LLM training modules for faculty.',
-          outcome: 'Delivered validated institutional datasets that closed reporting gaps and equipped faculty teams with repeatable AI assisted analysis workflows.',
-          tools: 'Python · Pandas · Exploratory Data Analysis · Data Quality Auditing · Applied AI Training'
-        },
-        trading: {
-          cat: 'Financial Systems · SQL Architecture',
-          title: 'Trading & Portfolio Database',
-          context: 'Institutional wealth management requires strict referential integrity across multi asset trade executions, client portfolios, advisor relationships, and audit compliance records.',
-          execution: 'Architected a 23 table Third Normal Form relational schema with documented entity relationships, multi join analytical SQL views, and targeted indexing strategies for portfolio queries.',
-          outcome: 'Eliminated data redundancy and update anomalies while establishing a scalable reporting foundation for portfolio valuation and compliance tracking.',
-          tools: 'SQL · MySQL · Third Normal Form Normalization · Entity Relationship Modeling · Compliance Indexing'
-        },
-        stadium: {
-          cat: 'Product & Systems · Full Stack',
-          title: 'Stadium Ticketing & Revenue',
-          context: 'Venue operators needed a single transactional platform connecting customer ticket purchasing, event inventory management, and executive sales reporting without manual reconciliation.',
-          execution: 'Built a full stack PHP and MySQL application featuring salted password hashing, session secured Role Based Access Control across Customer, Staff, and Admin tiers, and live SQL revenue views.',
-          outcome: 'Unified ticketing operations and administrative financial reporting into one auditable system with strict permission boundaries.',
-          tools: 'PHP · MySQL · Role Based Access Control · SQL Reporting Views · Secure Authentication'
+      // 1. Ensure cached or early failed logo images swap cleanly to fallbacks
+      document.querySelectorAll('.work-logo-chip img, .ledger-logo img').forEach(img => {
+        if (img.complete && img.naturalWidth === 0) {
+          img.parentElement.classList.add('is-fallback');
+          img.remove();
         }
-      };
-
-      /* 2. Horizontal Work Rail Prev / Next Controls */
-      const rail = document.getElementById('workRail');
-      const prevBtn = document.getElementById('prevWork');
-      const nextBtn = document.getElementById('nextWork');
-
-      function scrollRail(direction) {
-        if (!rail) return;
-        const step = Math.min(360, rail.clientWidth * 0.85);
-        rail.scrollBy({ left: direction * step, behavior: 'smooth' });
-      }
-
-      if (prevBtn) prevBtn.addEventListener('click', () => scrollRail(-1));
-      if (nextBtn) nextBtn.addEventListener('click', () => scrollRail(1));
-
-      /* 3. Apple Liquid Glass Sheet Modal */
-      const modal = document.getElementById('briefModal');
-      const modalClose = document.getElementById('modalClose');
-      const modalCat = document.getElementById('modalCat');
-      const modalTitle = document.getElementById('modalTitle');
-      const modalContext = document.getElementById('modalContext');
-      const modalExecution = document.getElementById('modalExecution');
-      const modalOutcome = document.getElementById('modalOutcome');
-      const modalTools = document.getElementById('modalTools');
-
-      function openBrief(key) {
-        const data = briefs[key];
-        if (!data) return;
-        modalCat.textContent = data.cat;
-        modalTitle.textContent = data.title;
-        modalContext.textContent = data.context;
-        modalExecution.textContent = data.execution;
-        modalOutcome.textContent = data.outcome;
-        modalTools.textContent = data.tools;
-        modal.classList.add('is-open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeBrief() {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('.work-card[data-brief]').forEach(card => {
-        card.addEventListener('click', () => openBrief(card.dataset.brief));
       });
 
-      modalClose.addEventListener('click', closeBrief);
-      modal.addEventListener('click', e => {
-        if (e.target === modal) closeBrief();
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeBrief();
-      });
-
-      /* 4. Sculpted Sapphire Segmented Capabilities Switcher */
-      const capData = {
-        strategy: {
-          summary: 'Partnering directly with founders and senior leadership to turn institutional goals into structured execution plans, investor narratives, and measurable operating cadence.',
-          items: [
-            'Investor Readiness & Pitch Evaluation',
-            'OKR & KPI Architecture',
-            'Institutional Alliances',
-            'Startup & Compliance Briefs'
-          ]
-        },
-        analytics: {
-          summary: 'Transforming raw operational and financial datasets into clean executive dashboards, predictive models, and quantitative decision support.',
-          items: [
-            'Tableau & Power BI Dashboards',
-            'Advanced Excel Financial Modeling',
-            'Python (Pandas) Exploratory Data Analysis',
-            'Quantitative & Risk Analysis'
-          ]
-        },
-        systems: {
-          summary: 'Designing normalized relational databases, enterprise cloud identity workflows, and practical AI tooling that bridge business requirements with engineering.',
-          items: [
-            'SQL & Third Normal Form Modeling',
-            'Hybrid RAG & LLM Workflows',
-            'Salesforce Education Cloud & HubSpot',
-            'Azure AD & Role Based Access Security'
-          ]
-        }
-      };
-
-      const capTabs = document.getElementById('capTabs');
-      const capSlider = document.getElementById('capSlider');
-      const capBtns = [...capTabs.querySelectorAll('.seg-btn')];
-      const capPanel = document.getElementById('capPanel');
-      const capSummary = document.getElementById('capSummary');
-      const capRows = document.getElementById('capRows');
-
-      function positionCapSlider(activeBtn) {
-        if (!activeBtn || !capSlider) return;
-        const parentRect = capTabs.getBoundingClientRect();
-        const btnRect = activeBtn.getBoundingClientRect();
-        capSlider.style.width = btnRect.width + 'px';
-        capSlider.style.transform = `translateX(${btnRect.left - parentRect.left - 4}px)`;
-      }
-
-      function renderCapability(key, animate = true) {
-        const data = capData[key];
-        if (!data) return;
-
-        const updateContent = () => {
-          capSummary.textContent = data.summary;
-          capRows.innerHTML = data.items
-            .map(item => `<div class="cap-row"><span class="cap-dot" aria-hidden="true"></span><span>${item}</span></div>`)
-            .join('');
-          capPanel.classList.remove('is-fading');
-        };
-
-        if (animate) {
-          capPanel.classList.add('is-fading');
-          setTimeout(updateContent, 110);
-        } else {
-          updateContent();
-        }
-      }
-
-      capBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          capBtns.forEach(b => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-selected', String(active));
-          });
-          positionCapSlider(btn);
-          renderCapability(btn.dataset.cap, true);
-        });
-      });
-
-      const initialCapBtn = capTabs.querySelector('.seg-btn.active');
-      renderCapability('strategy', false);
-      window.addEventListener('load', () => positionCapSlider(initialCapBtn));
-      window.addEventListener('resize', () => positionCapSlider(capTabs.querySelector('.seg-btn.active')));
-      positionCapSlider(initialCapBtn);
-
-      /* 5. Active Section Highlight in Floating Navbar */
+      // 2. Scroll spy for floating navbar pill
       const navLinks = [...document.querySelectorAll('.nav-links a')];
-      const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      const sections = navLinks
+        .map(a => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
 
       if ('IntersectionObserver' in window && sections.length) {
-        const io = new IntersectionObserver(
+        const observer = new IntersectionObserver(
           entries => {
             entries.forEach(entry => {
               if (!entry.isIntersecting) return;
               navLinks.forEach(link => {
-                link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+                link.classList.toggle(
+                  'active',
+                  link.getAttribute('href') === '#' + entry.target.id
+                );
               });
             });
           },
           { rootMargin: '-25% 0px -60% 0px' }
         );
-        sections.forEach(sec => io.observe(sec));
+        sections.forEach(sec => observer.observe(sec));
       }
 
-      /* 6. Copy Email with Floating Liquid Glass Toast (iFrame Safe) */
+      // 3. Horizontal Work Carousel Controls
+      const rail = document.getElementById('workRail');
+      const prevBtn = document.getElementById('railPrev');
+      const nextBtn = document.getElementById('railNext');
+
+      function updateRailButtons() {
+        if (!rail || !prevBtn || !nextBtn) return;
+        const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+        prevBtn.disabled = rail.scrollLeft <= 2;
+        nextBtn.disabled = rail.scrollLeft >= maxScroll - 2;
+      }
+
+      if (rail && prevBtn && nextBtn) {
+        const getStep = () => {
+          const card = rail.querySelector('.work-card');
+          return card ? card.offsetWidth + 20 : 360;
+        };
+
+        prevBtn.addEventListener('click', () => {
+          rail.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', () => {
+          rail.scrollBy({ left: getStep(), behavior: 'smooth' });
+        });
+        rail.addEventListener('scroll', updateRailButtons, { passive: true });
+        window.addEventListener('resize', updateRailButtons);
+        updateRailButtons();
+      }
+
+      // 4. Sliding Liquid Glass Segmented Control (Capabilities)
+      const capData = {
+        strategy: {
+          summary: 'Bridging executive intent and day to day delivery through clear ownership, governance trackers, and institutional readiness.',
+          rows: [
+            'OKR & KPI architecture across cross functional teams',
+            'Investor memos, compliance filings & partnership rollouts',
+            'Structured product requirements & data flow specifications',
+            'Executive reporting cadences that surface bottlenecks early'
+          ]
+        },
+        analytics: {
+          summary: 'Transforming raw institutional records and spreadsheets into clean models, repeatable pipelines, and clear decisions.',
+          rows: [
+            'Exploratory data analysis in Python (Pandas) & SQL',
+            'Executive KPI dashboarding in Tableau & Power BI',
+            'Excel financial modeling, PivotTables & scenario logic',
+            'Anomaly auditing & reconciliation across multi source datasets'
+          ]
+        },
+        systems: {
+          summary: 'Connecting business requirements with normalized databases, secure role based applications, and applied AI workflows.',
+          rows: [
+            'Third normal form relational schema & ER modeling',
+            'Hybrid RAG & tool calling internal assistant workflows',
+            'Role based access control, authentication & CRUD systems',
+            'Enterprise network subnetting, VLANs & Azure AD planning'
+          ]
+        }
+      };
+
+      const segBtns = [...document.querySelectorAll('.seg-btn')];
+      const segSlider = document.getElementById('segSlider');
+      const capPanel = document.getElementById('capPanel');
+      const capSummary = document.getElementById('capSummary');
+      const capRows = document.getElementById('capRows');
+
+      function moveSlider(activeBtn) {
+        if (!segSlider || !activeBtn) return;
+        segSlider.style.width = activeBtn.offsetWidth + 'px';
+        segSlider.style.transform = `translateX(${activeBtn.offsetLeft - 4}px)`;
+      }
+
+      segBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('active')) return;
+          segBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          moveSlider(btn);
+
+          const data = capData[btn.dataset.cap];
+          if (!data || !capPanel) return;
+
+          capPanel.classList.add('is-fading');
+          setTimeout(() => {
+            capSummary.textContent = data.summary;
+            capRows.innerHTML = data.rows
+              .map(item => `<div class="cap-row"><span class="cap-dot"></span>${item}</div>`)
+              .join('');
+            capPanel.classList.remove('is-fading');
+          }, 130);
+        });
+      });
+
+      const syncActiveSlider = () => moveSlider(document.querySelector('.seg-btn.active'));
+      window.addEventListener('resize', syncActiveSlider);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncActiveSlider);
+      }
+      syncActiveSlider();
+
+      // 5. Executive Brief Sheet Modal
+      const briefs = {
+        offee: {
+          cat: 'Strategy & Operations',
+          title: 'Offee Institutional Scale',
+          org: 'Offee (Orage Digital Pvt. Ltd.) · Mumbai',
+          context: 'Scaling university assessment deployments, investor reporting, and cross team OKR tracking simultaneously demanded structured operating systems rather than ad hoc spreadsheets.',
+          approach: 'Translated executive priorities into department OKR dashboards, API and data flow documentation, compliance filings for National Startup Awards 6.0 and GTU incubation, and a hybrid RAG assistant for internal OKR and examination FAQs.',
+          outcome: 'Unified institutional rollout tracking across participating colleges including the University of Mumbai PLAT program while improving visibility for leadership decision making.',
+          tools: 'OKR Systems · Data Flow Specs · API Requirements · RAG & LLM Workflows · Executive Reporting'
+        },
+        upsi: {
+          cat: 'Data Analytics',
+          title: 'UPSI Institutional Data Audit',
+          org: 'Universiti Pendidikan Sultan Idris · Perak, Malaysia',
+          context: 'Large volumes of historical student records needed structured cleaning and exploratory review before academic leadership could act on performance patterns or modernize faculty workflows.',
+          approach: 'Audited and analyzed 30,000+ student records to detect anomalies, segment outcomes, and close reporting gaps, then developed practical LLM training modules tailored for institutional staff.',
+          outcome: 'Delivered actionable exploratory diagnostics on 30,000+ records alongside repeatable AI adoption guides for institutional workflows.',
+          tools: 'Python (Pandas) · Exploratory Data Analysis · Data Auditing · Applied AI Training'
+        },
+        trading: {
+          cat: 'Financial Systems',
+          title: 'Trading & Portfolio Database',
+          org: 'University of Utah · David Eccles School of Business',
+          context: 'Multi asset advisory practices require strict data integrity linking client holdings, trade executions, advisor assignments, and compliance logs without redundant records.',
+          approach: 'Architected a 23 table third normal form relational schema with documented entity relationships, multi join analytical SQL views, compliance tracking, and indexing strategies.',
+          outcome: 'Eliminated update anomalies and produced a scalable SQL reporting foundation capable of supporting audit ready portfolio analytics.',
+          tools: 'SQL · Third Normal Form · ER Modeling · Compliance Indexing · Query Optimization'
+        },
+        ticketing: {
+          cat: 'Web Systems & Security',
+          title: 'Stadium Ticketing & Revenue System',
+          org: 'University of Utah · David Eccles School of Business',
+          context: 'Manual event ticketing separates sales tracking, inventory availability, and permission management across disconnected sheets.',
+          approach: 'Built a full stack PHP and MySQL platform featuring password hashing, session security, three tier role based access control (Customer, Staff, Admin), CRUD event workflows, and SQL sales views.',
+          outcome: 'Delivered an integrated transactional web application uniting secure ticketing operations with live administrative revenue reporting.',
+          tools: 'PHP · MySQL · RBAC · Authentication & Hashing · SQL Reporting Views'
+        },
+        network: {
+          cat: 'Cloud Infrastructure',
+          title: 'Enterprise Network Architecture',
+          org: 'University of Utah · David Eccles School of Business',
+          context: 'Enterprise teams operating hybrid cloud identities need predictable network isolation, clean addressing schemes, and continuity planning.',
+          approach: 'Authored physical and logical topology blueprints covering structured IPv4 subnetting, departmental VLAN segmentation, routing redundancy, and Azure hybrid Active Directory integration.',
+          outcome: 'Produced complete infrastructure documentation bridging physical network security controls with unified cloud identity governance.',
+          tools: 'Azure Active Directory · IPv4 Subnetting · VLAN Segmentation · Security Architecture'
+        }
+      };
+
+      const modal = document.getElementById('briefModal');
+      const modalClose = document.getElementById('modalClose');
+      let lastTrigger = null;
+
+      function openBrief(key, triggerEl) {
+        const b = briefs[key];
+        if (!b || !modal) return;
+        lastTrigger = triggerEl || null;
+        document.getElementById('modalCat').textContent = b.cat;
+        document.getElementById('modalTitle').textContent = b.title;
+        document.getElementById('modalOrg').textContent = b.org;
+        document.getElementById('modalContext').textContent = b.context;
+        document.getElementById('modalApproach').textContent = b.approach;
+        document.getElementById('modalOutcome').textContent = b.outcome;
+        document.getElementById('modalTools').textContent = b.tools;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (modalClose) modalClose.focus();
+      }
+
+      function closeBrief() {
+        if (!modal || !modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      document.querySelectorAll('.work-card[data-brief]').forEach(card => {
+        card.addEventListener('click', () => openBrief(card.dataset.brief, card));
+      });
+
+      if (modalClose) modalClose.addEventListener('click', closeBrief);
+      if (modal) {
+        modal.addEventListener('click', e => {
+          if (e.target === modal) closeBrief();
+        });
+      }
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeBrief();
+      });
+
+      // 6. One click Copy Email with Floating Liquid Glass Toast
       const copyBtn = document.getElementById('copyEmailBtn');
       const toast = document.getElementById('glassToast');
-      let toastTimer;
+      let toastTimer = null;
 
-      copyBtn.addEventListener('click', () => {
-        const input = document.createElement('textarea');
-        input.value = 'prathamshah0103@gmail.com';
-        input.setAttribute('readonly', '');
-        input.style.position = 'fixed';
-        input.style.opacity = '0';
-        document.body.appendChild(input);
-        input.select();
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+      }
 
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const email = 'prathamshah0103@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email)
+              .then(() => showToast('Email copied to clipboard'))
+              .catch(() => fallbackCopy(email));
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
         try {
           document.execCommand('copy');
-          toast.classList.add('is-visible');
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
-        } catch (err) {
-          toast.textContent = 'prathamshah0103@gmail.com';
-          toast.classList.add('is-visible');
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => {
-            toast.classList.remove('is-visible');
-            toast.textContent = 'Email copied';
-          }, 2600);
+          showToast('Email copied to clipboard');
+        } catch {
+          showToast(text);
         }
-
-        document.body.removeChild(input);
-      });
+        ta.remove();
+      }
     })();
   </script>
 </body>
